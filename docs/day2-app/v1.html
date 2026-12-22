@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이음지기</title>
+<style>
+:root{
+  --mosi:#EDF2F0; --paper:#FFFFFF; --meok:#1E2A33; --soft:#4F5F69; --line:#C3CFCD;
+  --jjok:#1D3F6E; --chija:#F0C24B; --honghwa:#B8274C; --ssuk:#3F6B52; --ok:#2E8C86; --tint:#DDE7EC;
+  --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mosi);color:var(--meok);font:400 16px/1.65 var(--font);word-break:keep-all;overflow-wrap:anywhere;padding-bottom:76px}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+fieldset{border:0;min-width:0} ul,ol{list-style:none}
+h1,h2,h3{line-height:1.3;letter-spacing:-.025em;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer} a{color:var(--jjok)}
+svg{display:block;width:100%;height:100%}
+:focus-visible{outline:3px solid var(--honghwa);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.demo{background:var(--chija);font-size:14px;line-height:1.5;padding:8px 0}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:60px}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.04em;text-decoration:none;color:var(--jjok);white-space:nowrap}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1 1 auto;padding:0 2px;min-height:56px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--soft);font-size:14px;font-weight:600;border-top:3px solid transparent;white-space:nowrap}
+nav a[aria-current]{color:var(--jjok);border-top:3px dashed var(--jjok)}
+main{padding:28px 0 48px} main:focus{outline:0}
+.lead{color:var(--soft);max-width:62ch;margin-top:8px}
+.page-h{font-size:clamp(26px,5vw,36px);font-weight:800}
+.sec{margin-top:36px}.sec>h2,.h2{font-size:22px;font-weight:800}
+
+/* 조각보 */
+.hero{display:grid;gap:22px}
+.hero h1{font-size:clamp(30px,8vw,50px);font-weight:800;line-height:1.2}
+.bojagi{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:98px;gap:0;background:#fff}
+.patch{position:relative;border:0;padding:0;overflow:hidden;background:var(--jjok)}
+.patch::after{content:"";position:absolute;inset:5px;border:2px dashed rgba(255,255,255,.85);pointer-events:none}
+.patch span{position:absolute;left:11px;bottom:11px;background:var(--meok);color:#fff;font-size:14px;font-weight:700;line-height:1.35;padding:3px 8px;text-align:left}
+.patch[aria-pressed=true]::after{border:4px solid var(--chija);inset:0}
+.patch[aria-pressed=true] span{background:var(--chija);color:var(--meok)}
+.patch svg{position:absolute;inset:0}
+.p0{grid-column:span 5}.p1{grid-column:span 4}.p2{grid-column:span 3}.p3{grid-column:span 3}.p4{grid-column:span 5}.p5{grid-column:span 4}.p6{grid-column:span 4}.p7{grid-column:span 3}.p8{grid-column:span 5}.p9{grid-column:span 5}.p10{grid-column:span 4}.p11{grid-column:span 3}
+.patch img,.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* 입력 */
+.finder{background:var(--paper);border:1px solid var(--line);padding:20px;display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label,.lab,legend{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+select,input[type=date]{width:100%;min-height:46px;border:1px solid #81929A;background:#fff;padding:8px 10px;border-radius:2px;min-width:0}
+input[type=range]{width:100%;height:32px;accent-color:var(--jjok);margin:0}
+.budget{display:flex;justify-content:space-between;align-items:baseline}
+.budget output{font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;margin:0}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:flex;align-items:center;min-height:44px;padding:0 15px;border:1px solid #81929A;font-weight:600;background:#fff;border-radius:2px}
+.chip input:checked+span{background:var(--jjok);border-color:var(--jjok);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--honghwa);outline-offset:2px}
+.chip input:disabled+span{color:#6B7880;background:var(--mosi);text-decoration:line-through}
+.step{display:flex;align-items:center;border:1px solid #81929A;background:#fff;border-radius:2px;width:max-content}
+.step button{width:44px;height:44px;border:0;background:none;font-size:21px;font-weight:700;color:var(--jjok)}
+.step button:disabled{color:#A9B5B9;cursor:default}
+.step b{min-width:44px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{min-height:48px;padding:10px 20px;border:2px solid var(--jjok);background:var(--jjok);color:#fff;font-weight:700;border-radius:2px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.35}
+.btn:hover{background:#15305400;background-color:#153054}
+.btn.ghost{background:#fff;color:var(--jjok)} .btn.ghost:hover{background:var(--tint)}
+.btn.danger{border-color:var(--honghwa);background:#fff;color:var(--honghwa)}
+.btn:disabled{background:#D5DDDE;border-color:#D5DDDE;color:#55646D;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* 코스 */
+.course{background:var(--paper);border:1px solid var(--line);margin-top:20px}
+.strip{display:flex;height:112px}
+.strip>div{position:relative;overflow:hidden;min-width:34px}
+.strip>div::after{content:"";position:absolute;inset:4px;border:2px dashed rgba(255,255,255,.8)}
+.strip svg{position:absolute;inset:0}
+.c-body{padding:20px}
+.c-head{display:grid;gap:6px;margin-bottom:18px}
+.c-head h3{font-size:23px;font-weight:800}
+.price{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.price small{font-weight:500;font-size:14px;color:var(--soft)}
+.thread li{display:grid;grid-template-columns:52px 1fr;gap:0 36px;position:relative;padding-bottom:18px}
+.thread li::before{content:"";position:absolute;left:63px;top:9px;bottom:-9px;border-left:3px dashed var(--jjok)}
+.thread li:last-child::before{display:none}
+.thread li::after{content:"";position:absolute;left:58px;top:7px;width:12px;height:12px;background:var(--k,var(--jjok));border:2px solid #fff;outline:1px solid var(--jjok);transform:rotate(45deg)}
+.thread time{font-weight:700;font-variant-numeric:tabular-nums}
+.thread b{display:block;line-height:1.5}.thread p{font-size:15px;color:var(--soft)}
+.note{border-left:4px solid var(--chija);background:#FFF9E6;padding:10px 14px;font-size:15px;margin-top:14px}
+.note.red{border-color:var(--honghwa);background:#FBEDF0}
+.note.ok{border-color:var(--ok);background:#E7F4F2}
+.note li+li{margin-top:4px}
+.prep{border-top:1px solid var(--line);margin-top:18px;padding-top:18px;display:grid;gap:16px}
+.empty{background:var(--paper);border:2px dashed #81929A;padding:24px 20px;margin-top:20px}
+.empty h3{font-size:20px;margin-bottom:8px}.empty .btns{margin-top:16px}
+
+/* 목록 */
+.makers{display:grid;gap:0;margin-top:22px;border-top:2px solid var(--meok)}
+.maker{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.maker .im{height:104px;overflow:hidden}
+.maker h2{font-size:19px;font-weight:800;color:var(--jjok)} .maker:hover h2{text-decoration:underline}
+.maker p{font-size:15px;color:var(--soft)}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 8px;background:var(--tint);line-height:1.5}
+.tag.wait{background:#FFF0C4}.tag.okt{background:var(--ssuk);color:#fff}.tag.bad{background:var(--honghwa);color:#fff}
+.two{display:grid;gap:28px}
+.film{background:#fff;border:1px solid var(--line)}
+.film .scr{aspect-ratio:16/9;overflow:hidden;background:#E4ECE9}
+.film video{display:block;width:100%;height:100%;background:#000}
+.film .cap{padding:12px 14px 4px;min-height:44px;font-weight:600}
+.film .ctl{display:flex;gap:12px;align-items:center;padding:0 14px 8px}
+.film .ctl .btn{min-width:88px;padding:6px 12px;min-height:44px}
+.up{font-size:15px;font-weight:600;color:var(--jjok);text-decoration:underline;position:relative;display:inline-flex;align-items:center;min-height:44px;margin:0;cursor:pointer}
+.up input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}
+.up:focus-within{outline:3px solid var(--honghwa)}
+.facts{border-top:1px solid var(--line);margin-top:12px}
+.facts>div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{font-weight:700}
+.panel{background:#fff;border:1px solid var(--line);padding:18px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal-h button{width:44px;height:44px;border:1px solid var(--line);background:#fff;font-size:20px;color:var(--jjok)}
+.cal-h button:disabled{color:#B5C0C3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal i{font-style:normal;font-size:14px;font-weight:700;color:var(--soft);padding:4px 0}
+.cal button{border:1px solid transparent;background:var(--tint);min-height:52px;padding:4px 0;line-height:1.25;font-weight:700;border-radius:2px;min-width:0}
+.cal button small{display:block;font-weight:500;font-size:12px;white-space:nowrap}
+.cal button:disabled{background:none;color:#66747C;font-weight:400;cursor:default}
+.cal button[aria-pressed=true]{background:var(--jjok);color:#fff}
+.stack{display:grid;gap:16px}
+.goods{display:grid;gap:20px;margin-top:22px}
+.good{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.good .im{height:180px;overflow:hidden}
+.good .bd{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.good h2{font-size:19px;font-weight:800}
+.good .btn{width:100%}
+summary{cursor:pointer;font-weight:700;color:var(--jjok);min-height:44px;display:flex;align-items:center}
+summary::before{content:"+";font-size:20px;width:22px}details[open]>summary::before{content:"−"}
+details ul{font-size:15px;color:var(--soft);display:grid;gap:4px;padding-bottom:8px}
+.check{display:flex;gap:10px;font-weight:500;font-size:15px;align-items:flex-start;margin:0}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--jjok);margin:2px 0 0}
+.shop{display:grid;gap:20px;background:#fff;border:1px solid var(--line);margin-top:20px}
+.shop .im{height:220px;overflow:hidden}.shop .bd{padding:0 18px 20px;display:grid;gap:16px}
+.shop h2{font-size:21px;font-weight:800}
+.sizes{display:grid;gap:8px}
+.sizes li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:15px}
+.sizes small{display:block;color:var(--soft);font-size:14px}
+.mapgrid{display:grid;gap:24px;margin-top:22px}
+.map{background:#CFE0E6;position:relative;max-width:460px;width:100%;margin:0 auto}
+.map svg text{font-family:var(--font);font-weight:700}
+.pin{cursor:pointer}
+.pin:focus{outline:0}.pin:focus-visible .halo{stroke:var(--honghwa);stroke-width:4}
+.photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--tint)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.capt{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;justify-content:space-between}
+.links{display:flex;flex-wrap:wrap;gap:0 18px}.links a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.bk{background:#fff;border:1px solid var(--line);padding:16px 18px;margin-top:12px;display:grid;gap:10px}
+.bk h3{font-size:18px}.bk p{font-size:15px;color:var(--soft)}
+.bk.off{background:none}.bk.off h3{text-decoration:line-through;color:var(--soft)}
+#toast{position:fixed;z-index:9;left:16px;right:16px;bottom:78px;max-width:520px;margin:0 auto;background:var(--meok);color:#fff;padding:13px 16px;font-weight:600;display:none}
+#toast.on{display:block}
+@media(min-width:760px){
+  body{padding-bottom:0}
+  nav{position:static;border:0;padding:0;gap:4px}
+  nav a{flex:none;padding:0 14px;min-height:60px;font-size:16px;border-top:0;border-bottom:3px solid transparent;padding-top:3px}
+  nav a[aria-current]{border-top:0;border-bottom:3px dashed var(--jjok)}
+  main{padding-top:40px}#toast{bottom:28px}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px 40px;align-items:stretch}
+  .hero .hd{grid-column:1/-1}
+  .bojagi{grid-auto-rows:1fr;min-height:470px}
+  .c-head{grid-template-columns:1fr auto;align-items:baseline}
+  .c-head p.sub{grid-column:1/-1}
+  .strip{height:150px}.c-body{padding:26px 28px}
+  .makers{grid-template-columns:1fr 1fr;column-gap:36px}
+  .two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
+  .goods{grid-template-columns:repeat(2,1fr)}
+  .shop{grid-template-columns:240px 1fr}.shop .im{height:100%}.shop .bd{padding:22px 24px 24px 0}
+  .shop .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .mapgrid{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:36px;align-items:start}
+  .bk{grid-template-columns:1fr auto;align-items:center}
+}
+@media(min-width:1000px){.goods{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="wrap"><b>시연판</b> 장인 소개와 절경 정보는 실제입니다. ‘시연’ 공방·한복점과 상품, 가격, 남은 자리는 예시이고 예약과 결제는 되지 않습니다.</div></div>
+<header class="top"><div class="wrap"><a class="brand" href="#/course">이음지기</a>
+<nav aria-label="주 메뉴"><a href="#/course">코스</a><a href="#/maker">장인·체험</a><a href="#/goods">공예품</a><a href="#/hanbok">한복</a><a href="#/view">절경</a><a href="#/my">내 예약</a></nav></div></header>
+<main id="main" tabindex="-1"><noscript><div class="wrap">이 앱을 쓰려면 브라우저에서 자바스크립트를 켜 주세요.</div></noscript></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const PHOTO_IN_FILE={}; // ‘사진 넣은 파일로 저장’을 누르면 여기에 사진이 담깁니다
+/* ═══════════════════════════════════════════════════════════
+   1. 내용 데이터 — 실제 정보로 바꿀 때는 이 부분만 고치면 됩니다.
+   ═══════════════════════════════════════════════════════════ */
+const CHECKED = "2026년 12월 22일";   // 절경 정보를 마지막으로 확인한 날
+
+/* 절경: 공개된 안내와 기사로 확인한 실제 정보. 운영 규칙은 아래 sceneStatus()에 있습니다. */
+const PLACES = {
+ inje:{ region:"인제", name:"원대리 자작나무숲", feel:"북유럽의 숲", lon:128.2, lat:38.0, fee:0, stay:210, move:25,
+  best:[1,2,5,6,10,12], season:"눈 쌓인 12~2월, 새잎이 나는 5~6월, 단풍 드는 10월",
+  level:"보통", walk:"주차장에서 숲까지 편도 약 3.2km, 1시간 안팎의 완만한 오르막입니다. 왕복과 관람에 3시간 넘게 잡으세요.",
+  hours:"5~10월 9~18시(입산 마감 15시), 11~3월 1일 9~17시(입산 마감 14시)", feeText:"입장 무료. 주차 5,000원은 인제사랑상품권으로 돌려받습니다.",
+  go:"내비게이션에 ‘자작나무숲길 760’을 입력하세요. 인제시외버스터미널에서 원대리 마을회관으로 가는 버스는 하루 한 번(11시 20분)이고, 내려서 약 3.8km를 더 걷습니다.",
+  block:["월·화요일 휴무(공휴일이면 운영)","3월 2일~4월 30일 산불 예방 입산 통제","눈비가 심한 날은 당일 통제될 수 있음","겨울에는 아이젠 등 안전 장비 필수, 반려동물 출입 금지"],
+  tel:"033-463-0044", telName:"인제국유림관리소", addr:"강원특별자치도 인제군 인제읍 자작나무숲길 760" },
+ cheorwon:{ region:"철원", name:"한탄강 주상절리길", feel:"아이슬란드 협곡", lon:127.27, lat:38.12, fee:10000, stay:120, move:20,
+  best:[10,11,12,1,2,5], season:"단풍 드는 10~11월, 강 위 물윗길이 함께 열리는 12~2월",
+  level:"어려움", walk:"절벽 20~30m 높이에 매단 편도 3.6km 길로 1시간 30분쯤 걸립니다. 계단이 많고 폭이 1.5m라 높은 곳이 무서운 분께는 힘듭니다.",
+  hours:"3~11월 9~16시 입장, 12~2월 9~15시 입장", feeText:"어른 10,000원, 그중 5,000원은 철원사랑상품권으로 돌려받습니다.",
+  go:"내비게이션에 ‘철원 순담매표소’ 또는 ‘드르니매표소’를 입력하세요. 주말과 공휴일에는 두 매표소를 잇는 무료 셔틀이 다닙니다. 평일에는 돌아올 방법을 먼저 정하세요.",
+  block:["화요일 휴무","비바람이 강하거나 길이 얼면 통제될 수 있음","겨울 입장 마감은 안내마다 달라 이른 시각(15시)으로 적용함","강 위 ‘물윗길’은 요금과 개방 구간이 따로 운영됨"],
+  site:"https://www.cwg.go.kr/tour", addr:"강원특별자치도 철원군 갈말읍 순담길 103" },
+ taean:{ region:"태안", name:"신두리 해안사구", feel:"사막", lon:126.2, lat:36.84, fee:0, stay:90, move:20,
+  best:[4,5,6,9,10,11], season:"해당화 피는 5~6월, 억새와 낮은 햇빛이 좋은 9~11월",
+  level:"쉬움", walk:"나무 데크와 모랫길입니다. 코스에 따라 30분, 60분, 120분이 걸립니다. 일정은 60분 코스로 계산합니다.",
+  hours:"3~10월 9~18시, 11~2월 9~17시", feeText:"무료",
+  go:"내비게이션에 ‘신두리사구센터’를 입력하세요. 센터 앞 주차장에서 탐방로가 시작됩니다.",
+  block:["월요일, 1월 1일, 설날·추석 당일 휴무","천연기념물이라 모래언덕에 오르거나 모래를 가져갈 수 없음","정해진 탐방로로만 이동"],
+  tel:"041-672-0499", telName:"신두리사구센터", addr:"충청남도 태안군 원북면 신두해변길 201-54" },
+ daegwallyeong:{ region:"평창", name:"대관령 고원 목장", feel:"알프스 초원", lon:128.72, lat:37.73, fee:12000, stay:150, move:25,
+  best:[5,6,7,8,9,12,1,2], season:"풀이 푸른 5~9월, 설원이 되는 12~2월",
+  level:"쉬움", walk:"해발 1,140m 전망대까지 차로 오르고 원하는 구간만 걷습니다. 바람이 강해 여름에도 겉옷이 필요합니다.",
+  hours:"5~10월 9~18시(매표 마감 17시), 11~4월 9~17시 30분(매표 마감 16시 30분)", feeText:"어른 12,000원, 소인 10,000원 (삼양라운드힐 기준)",
+  go:"내비게이션에 ‘삼양라운드힐’을 입력하세요. 11~4월에는 자기 차로 전망대까지 오르고, 그 밖의 기간에는 목장 셔틀을 탑니다.",
+  block:["정기 휴무 없음","폭설·강풍·안개에는 전망대 길이 막힐 수 있음","겨울 마감 시각은 안내마다 달라 출발 전 전화 확인 필요"],
+  tel:"033-335-5044", telName:"삼양라운드힐", addr:"강원특별자치도 평창군 대관령면 꽃밭양지길 708-9" },
+ donghae:{ region:"동해", name:"무릉별유천지", feel:"에메랄드빛 호수", lon:129.02, lat:37.47, fee:6000, stay:120, move:20,
+  best:[5,6,7,8,9,10], season:"라벤더 피는 6월, 물빛이 또렷한 5~10월",
+  level:"쉬움", walk:"석회석을 캐던 자리에 생긴 두 호수 둘레를 걷습니다. 전망대로 가는 길에는 오르막이 있습니다.",
+  hours:"9시 30분~17시 30분(매표 마감 16시 30분)", feeText:"어른 6,000원(성수기 기준), 놀이 시설 요금은 별도입니다.",
+  go:"내비게이션에 ‘동해시 이기로 97’을 입력하세요.",
+  block:["월요일 휴무(월요일이 공휴일이면 다음 날 휴무)","날씨에 따라 시설 운영이 바뀔 수 있음","여름철 금·토요일 야간 개장은 해마다 일정이 다름"],
+  tel:"033-533-0101", telName:"무릉별유천지", addr:"강원특별자치도 동해시 이기로 97" },
+ jeju:{ region:"제주", name:"용머리해안", feel:"미국 서부의 물결 모양 협곡", lon:126.31, lat:33.24, fee:2000, stay:60, move:20,
+  best:[3,4,5,9,10,11], season:"유채꽃 피는 3~4월, 바람이 잦아드는 9~11월",
+  level:"보통", walk:"한 바퀴에 30분쯤 걸립니다. 바닷가 바위라 울퉁불퉁하고 젖으면 미끄러우니 굽 낮은 신발을 신으세요.",
+  hours:"9~17시(입장 마감 16시 30분). 물때와 파도에 따라 날마다 달라집니다.", feeText:"어른 2,000원, 청소년·어린이 1,000원",
+  go:"내비게이션에 ‘용머리해안 공영주차장’을 입력하세요. 산방산 바로 아래입니다.",
+  block:["밀물이나 높은 파도 때는 전체 통제","오전에 열려도 오후에 막힐 수 있어 당일 전화 확인 필수","반려동물 출입 금지"], warn:"16시 30분까지 입장이 기본이지만 물때와 파도에 따라 당일 시간이 달라집니다.",
+  tel:"064-794-2940", telName:"용머리해안", addr:"제주특별자치도 서귀포시 안덕면 사계리 112-3" } ,
+ tongyeong:{ region:"통영", name:"소매물도", feel:"지중해의 절벽 섬", lon:128.55, lat:34.63, fee:36000, stay:490, move:0, ferry:{port:"통영여객선터미널",out:410,arr:500,back:990,home:1080},
+  best:[4,5,6,9,10], season:"바다가 잔잔한 4~6월과 9~10월",
+  level:"보통", walk:"섬을 한 바퀴 도는 길이 약 4.2km이고 해발 152m 망태봉을 넘습니다. 등대섬은 하루 두 번 물이 빠질 때만 자갈길로 건넙니다.",
+  hours:"배 시간에 맞춰 다녀옵니다. 2026년 7월 시간표는 통영 첫배 6시 50분, 섬에서 나오는 막배 16시 30분입니다.", feeText:"여객선 편도 어른 16,600~18,650원. 일정에는 왕복 36,000원으로 어림했습니다.",
+  go:"통영여객선터미널에서 배로 1시간 30분쯤 걸립니다. 거제 저구항에서는 40~50분입니다. 신분증이 필요하고 출항 30분 전까지 도착하세요.",
+  block:["바람과 파도가 높으면 결항","등대섬 바닷길은 물때에 따라 열리는 시각이 날마다 다름","계절마다 배 시간표가 바뀜"],
+  warn:"운항 여부와 등대섬 물때는 날마다 다르니 전날 확인하세요.",
+  site:"https://island.haewoon.co.kr", siteName:"여객선 시간과 예매 확인", addr:"경상남도 통영시 한산면 매죽리 소매물도" },
+ hwasun:{ region:"화순", town:"담양", name:"화순적벽", feel:"거대한 붉은 협곡", lon:127.1, lat:35.08, fee:10000, stay:105, move:60,
+  best:[5,6,7,8], season:"버스투어가 다니는 5~8월",
+  level:"쉬움", walk:"버스로 들어가 전망대와 망향정 둘레만 걷습니다. 투어는 1시간 45분입니다.",
+  hours:"2026년에는 5월 2일~8월 30일, 수~일요일에 운영했습니다. 5월은 10시·11시·13시·14시 30분, 6~8월은 10시·14시에 출발했습니다.", feeText:"투어 요금은 확인하지 못해 일정에는 10,000원으로 어림했습니다.",
+  go:"이서커뮤니티센터(화순군 이서면 백아로 3114)에서 투어 버스를 탑니다. 적벽 안으로는 개인 차가 들어갈 수 없습니다.",
+  block:["버스투어를 예약해야만 들어갈 수 있고 현장 판매는 없음","월·화요일과 운영 기간이 아닐 때는 출입 불가","2026년에는 탑승 2주 전부터 2일 전까지 온라인으로만 예약을 받음"],
+  warn:"2026년 일정으로 계산한 결과입니다. 새 운영일을 확인하고 버스투어를 따로 예약해야 합니다.",
+  tel:"061-371-6821", telName:"화순적벽 투어 문의", addr:"전남광주통합특별시 화순군 이서면 적벽로 630-1" },
+ ulsan:{ region:"울산", town:"울주", name:"간월재", feel:"알프스 능선의 황금빛 초원", lon:129.05, lat:35.55, fee:0, stay:270, move:50,
+  best:[9,10,11], season:"억새가 피는 9월 말~11월 초, 10월 중순이 절정",
+  level:"보통", walk:"배내2공영주차장에서 편도 약 6km입니다. 임도라 완만하지만 왕복 12km, 4시간 넘게 걸립니다.",
+  hours:"정해진 문 닫는 시각은 없습니다. 이 앱은 해 지기 전에 내려오도록 계산합니다.", feeText:"입장과 주차 무료",
+  go:"내비게이션에 ‘배내2공영주차장’을 입력하고 사슴농장 길로 오르세요. 10월 주말에는 이른 아침에 주차장이 찹니다.",
+  block:["산불 위험이 큰 봄·늦가을에는 입산이 제한될 수 있음","해발 900m라 바람이 강하고 겨울에는 길이 얼 수 있음"],
+  warn:"산불 통제와 날씨는 출발 전에 울주군에 확인하세요.",
+  site:"https://www.ulju.ulsan.kr", siteName:"울주군 누리집", addr:"울산광역시 울주군 상북면 알프스등산로 546 배내2공영주차장" },
+ sinan:{ region:"신안", town:"나주", name:"홍도", feel:"붉은 바위가 솟은 동남아 섬", lon:125.2, lat:34.69, fee:97000, stay:290, move:0, ferry:{port:"목포연안여객선터미널",out:470,arr:620,back:910,home:1060},
+  best:[4,5,6,9,10], season:"원추리 피는 7월 전후와 바다가 잔잔한 4~6월, 9~10월",
+  level:"보통", walk:"마을과 전망대까지는 계단길입니다. 깃대봉까지 오르면 두세 시간이 더 걸립니다. 바위 절경은 유람선에서 가장 잘 보입니다.",
+  hours:"배 시간에 맞춰 다녀옵니다. 2026년 12월 시간표는 목포 첫배 7시 50분, 7월 시간표는 홍도 막배 15시 10분입니다.", feeText:"여객선 편도 어른 46,000~50,500원. 일정에는 왕복 97,000원으로 어림했고 유람선 요금은 별도입니다.",
+  go:"목포연안여객선터미널에서 배로 2시간 30분쯤 걸립니다. 신분증이 필요하고 출항 30분 전까지 도착하세요.",
+  block:["바람과 파도가 높으면 결항하고 섬에 묶일 수 있음","섬 전체가 천연보호구역이라 정해진 길로만 이동","돌과 식물을 가져갈 수 없음"],
+  warn:"당일치기는 머무는 시간이 짧아 1박 2일이 낫습니다. 운항 여부는 전날 확인하세요.",
+  site:"https://island.haewoon.co.kr", siteName:"여객선 시간과 예매 확인", addr:"전남광주통합특별시 신안군 흑산면 홍도리" },
+ hapcheon:{ region:"합천", town:"산청", name:"황매산", feel:"유럽의 고원 초원", lon:127.97, lat:35.49, fee:0, stay:120, move:40,
+  best:[5,10,11], season:"철쭉 피는 5월 초, 억새가 은빛인 10~11월",
+  level:"쉬움", walk:"정상 가까이까지 차로 오르고 평원 산책로를 걷습니다. 정상까지 가면 가파른 계단이 있습니다.",
+  hours:"정해진 문 닫는 시각은 없습니다. 이 앱은 해 지기 전에 내려오도록 계산합니다.", feeText:"입장 무료. 주차는 4시간에 소형 3,000원, 성수기 5,000원",
+  go:"내비게이션에 ‘황매산군립공원’을 입력하세요. 산청 쪽으로 내려가는 지방도는 긴 내리막이라 저단 기어를 쓰세요.",
+  block:["눈이 오거나 길이 얼면 오르는 도로가 막힐 수 있음","철쭉·억새 축제 때는 차가 몰려 진입이 늦어질 수 있음"],
+  warn:"겨울에는 도로가 얼 수 있어 출발 전 전화로 확인하세요.",
+  tel:"055-930-4769", telName:"황매산군립공원", addr:"경상남도 합천군 가회면 황매산공원길 331" },
+ boseong:{ region:"보성", name:"보성 차밭", feel:"동남아 계단식 차밭", lon:127.08, lat:34.72, fee:4000, stay:75, move:20,
+  best:[4,5,6,7,8,9], season:"새잎이 돋는 4~5월, 초록이 짙은 6~9월",
+  level:"쉬움", walk:"20분, 30분, 40분, 1시간 코스가 있습니다. 전망대로 오르는 길은 계단입니다.",
+  hours:"3~10월 9~18시, 11~2월 9~17시", feeText:"어른 4,000원, 청소년·경로 3,000원 (대한다원 기준)",
+  go:"내비게이션에 ‘대한다원’을 입력하세요. 매표소에서 삼나무 길을 지나면 차밭입니다.",
+  block:["정기 휴무 없음","반려동물 입장, 드론 촬영, 음식물 반입 금지"],
+  tel:"061-852-4540", telName:"대한다원", addr:"전남광주통합특별시 보성군 보성읍 녹차로 763-65" }
+};
+
+/* 실제 장인과 체험장: 공개된 보도와 관광 안내에서 확인한 정보.
+   이음지기와 제휴한 곳이 아니며, 앱 안에서 예약되지 않습니다. */
+const REAL={
+ inje:{who:"자작나무숲 목재문화체험장", kind:"체험장", where:"강원 인제군, 자작나무숲 입구에서 약 500m",
+  story:["자작나무숲 들머리에 새로 생긴 2층 체험장입니다. 나무를 깎고 끼우며 소반, 도마, 연필꽂이, 시계 같은 물건을 만듭니다.","2026년 12월 29일까지는 시범 운영이라 일반 방문객은 주말에 참여하고, 2027년 1월 정식으로 문을 엽니다."],
+  visit:"입장 무료. 체험료 1,000~3,000원에 재료비를 더 냅니다.", src:[["경향신문 2026.11.29","https://khan.co.kr/article/202611291142001"]]},
+ cheorwon:null,
+ taean:{who:"방춘웅", kind:"장인", qual:{level:"보유자",item:"국가무형유산 옹기장",source:"국가유산청 인정 보도(뉴스1)",checkedOn:"2026-12-22"}, where:"작업장 위치와 방문 가능 여부는 확인 전입니다. 태안에서 활동하는 장인은 찾지 못해 같은 종목의 보유자를 소개합니다.",
+  story:["증조부 때부터 옹기를 구워 온 집안에서 태어나 어릴 때부터 흙을 만졌습니다.","2026년에 국가무형유산 옹기장 보유자로 인정받았습니다."],
+  src:[["뉴시스 2026.2.2","https://www.newsis.com/view/NISX20260202_0003498759"],["뉴스1","https://www.news1.kr/life-culture/cultural-policy/6212131"]]},
+ daegwallyeong:{who:"평창방림삼베민속보존회", kind:"보존회", where:"강원 평창군 방림면",
+  story:["삼을 쪄서 껍질을 벗기고, 실을 잇고, 베틀에 걸어 짜는 긴 과정을 마을 사람들이 함께 이어 갑니다.","2026년 가을에는 원주에서 열린 공예명작전에 실꾸리와 삼베 한 필을 나란히 내보였습니다."],
+  visit:"상시 체험 여부는 확인하지 못했습니다. 평창문화원(033-332-3546)에 먼저 물어보세요.", tel:"033-332-3546", telName:"평창문화원", src:[["한국경제 2026.9.22","https://www.hankyung.com/article/202609220111i"]]},
+ donghae:{who:"김병욱", kind:"장인", qual:{level:"보유자",item:"강원 무형유산 전통자기도공(흑자장)",source:"동해시 공개행사 보도(헤럴드경제)",checkedOn:"2026-12-22"}, where:"강원 동해시 지양길, 강원도예",
+  story:["청자와 백자에 가려 덜 알려진 검은 도자기, 흑자를 빚습니다. 유약 속 철이 불과 산소를 만나 검은빛 안에 여러 색을 띱니다.","2026년 12월 4일에는 작업장을 열어 시민에게 만드는 과정을 직접 보여 주었습니다."],
+  visit:"공개행사가 아닌 날의 방문은 동해시 문화예술과에 문의하세요.", src:[["헤럴드경제 2026.12.3","https://www.heraldk.com/article/2026120319590461743"]]},
+ jeju:{who:"갈중이", kind:"체험장", where:"제주 서귀포시 사계남로216번길 24-61, 산방산 아래",
+  story:["감을 기르는 일부터 갈옷을 짓고 파는 일까지 3대째 이어 온 곳입니다.","마당에서 감물 염색을 해 보고 갈옷, 침구, 소품을 살 수 있습니다. 용머리해안과 가깝습니다."],
+  visit:"9~18시, 연중무휴. 염색 체험은 5명 이상이 미리 예약해야 합니다.", tel:"064-794-1686", telName:"갈중이", src:[["한국관광공사 자료","https://www.ktriptips.com/kor/tourspot/635593"]]},
+ tongyeong:{who:"박재성", kind:"장인", qual:{level:"보유자",item:"국가무형유산 나전장",source:"KNN 보도(2025.9.7)",checkedOn:"2026-12-22"}, where:"경남 통영. 작품과 체험은 통영전통공예관(도남로 281)에서 문의",
+  story:["50년 넘게 자개를 다뤘습니다. 자개를 실처럼 가늘게 켠 뒤 칼로 한 토막씩 끊어 붙이는 ‘끊음질’을 지킵니다.","한 작품에 짧아도 석 달, 길면 몇 해가 걸립니다. 통영에는 고려 나전 기법을 되살린 장철영 보유자도 활동합니다."],
+  visit:"통영전통공예관은 겨울 9~17시, 여름 9시 30분~17시 30분. 설·추석과 근로자의 날에 쉽니다.", tel:"055-645-3266", telName:"통영전통공예관", src:[["KNN","https://news.knn.co.kr/news/article/177384"]]},
+ hwasun:{who:"서신정", kind:"장인", qual:{level:"보유자",item:"국가무형유산 채상장",source:"남도 무형유산 연재 보도(2026.6.3)",checkedOn:"2026-12-22"}, where:"전남광주통합특별시 담양군, 죽녹원 옆 채상장 전수교육관",
+  story:["아버지 서한규 장인에게 배워 대를 이은 채상장입니다. 대나무를 종이처럼 얇게 떠 색을 들이고 무늬를 맞춰 상자를 엮습니다.","옛 혼수 상자에 머물지 않고 오늘 쓰는 소품으로도 만듭니다. 전수교육관을 꾸려 가는 일도 장인의 몫입니다."],
+  visit:"관람과 체험 시간은 확인하지 못했습니다. 담양군에 먼저 물어보세요.", src:[["남도 무형유산을 찾아서 ③","https://v.daum.net/v/20260603203302763"]]},
+ ulsan:{who:"허진규", kind:"장인", qual:{level:"장인",item:"울산시 무형유산 옹기장",source:"서울신문 보도(2021.10.13)",checkedOn:"2026-12-22"}, where:"울산 울주군 온양읍, 외고산 옹기마을",
+  story:["할아버지와 아버지에 이어 열다섯 살에 옹기를 시작했습니다. 힘든 일을 말리던 부모를 거듭 설득했다고 합니다.","외고산은 1950년대 후반부터 옹기장이가 모여 생긴 마을입니다. 전국 옹기의 절반 이상이 이곳에서 나옵니다."],
+  visit:"마을은 9~18시, 월요일과 공휴일 다음 날 휴무, 입장 무료. 옹기 체험은 3일 전까지 예약하세요.", tel:"052-237-7894", telName:"외고산 옹기마을", src:[["서울신문","https://www.seoul.co.kr/news/2021/10/13/20211013016006"],["한국관광공사 자료","https://www.ktriptips.com/kor/tourspot/128208"]]},
+ sinan:{who:"정관채", kind:"장인", qual:{level:"보유자",item:"국가무형유산 염색장",source:"한국민족문화대백과사전",checkedOn:"2026-12-22"}, where:"전남광주통합특별시 나주시 다시면, 염색장 전수교육관",
+  story:["대대로 쪽을 다뤄 온 집안의 염색장입니다. 쪽을 직접 기르고 염료를 만들어 물들이는 일까지 모두 합니다.","전수교육관 앞에는 교육과 염료에 쓰는 쪽밭이 있습니다. 근처 한국천연염색박물관에서도 쪽 염색을 해 볼 수 있습니다."],
+  visit:"한국천연염색박물관(백호로 379)은 9~18시, 관람 무료, 1월 1일과 명절에 쉽니다.", tel:"061-335-0091", telName:"한국천연염색박물관", src:[["한국민족문화대백과사전","https://encykorea.aks.ac.kr/Article/E0067256"],["한국관광공사 자료","https://www.ktriptips.com/kor/culture/130910"]]},
+ hapcheon:{who:"민영기", kind:"장인", where:"경남 산청군 단성면 방목리, 산청요",
+  story:["1978년 산청에 가마를 짓고, 오랫동안 끊겼던 이도다완을 다시 빚는 데 매달려 온 도예가입니다.","마음이 편해지는 그릇을 으뜸으로 칩니다. 2024년에는 한일 예술 교류의 공으로 일본 외무대신 표창을 받았습니다."],
+  visit:"방문 가능 여부는 확인하지 못했습니다. 무형유산 자격도 이번 조사에서는 확인하지 못했습니다.", src:[["서울신문 2003.8.18","https://www.seoul.co.kr/news/2003/08/18/20030818017001"],["KNN 2024.9.20","https://news.knn.co.kr/news/article/162801"]]},
+ boseong:{who:"이학수", kind:"장인", qual:{level:"보유자",item:"국가무형유산 옹기장",source:"보성군 발표 보도(2026.7.2)",checkedOn:"2026-12-22"}, where:"전남광주통합특별시 보성군, 미력옹기",
+  story:["9대째 옹기를 굽는 집안입니다. 보유자였던 아버지 이옥동 장인에게 배워 2026년 6월 30일 국가무형유산 보유자로 인정받았습니다.","나뭇재와 부엽토로 잿물을 직접 만들고, 소나무 장작을 때는 통가마에서 1,200도로 굽습니다."],
+  visit:"전시실과 작업장 방문은 보성군에 먼저 문의하세요.", src:[["서울신문 2026.7.2","https://m.go.seoul.co.kr/news/2026/07/02/20260702500092"],["메트로신문","https://www.metroseoul.co.kr/article/20231115500475"]]}
+};
+
+/* 예약 기능을 보여 주는 시연 공방: 전부 예시.
+   실제 공방과 제휴하면 shop, price, 휴무일(off), 남은 자리를 그 공방의 값으로 바꾸세요. */
+const M=(craft,film,off,price,cls,bring,line,story,steps)=>({craft,film,off:[off],price,cls,bring,mins:120,line,story,steps,video:""});
+const OG=["흙띠를 둥글게 쌓아 올립니다.","물레를 돌리며 벽을 고르게 폅니다.","나뭇재로 만든 잿물을 입힙니다.","1,200도 안팎의 가마에서 굽습니다."];
+const MAKERS={
+ inje:M("소반","soban",1,48000,"작은 다과상 짜기","완성한 다과상을 가져갑니다","못 없이 짜 맞추는 한 사람의 밥상",["소반은 부엌에서 방까지 들고 나르던 작은 상입니다. 가벼워야 하고, 뜨거운 그릇을 올려도 뒤틀리지 않아야 합니다.","같은 나무라도 결이 곧은 쪽은 상판, 단단한 쪽은 다리가 됩니다."],["나무판을 대패로 밀어 두께를 맞춥니다.","다리 네 개를 깎아 냅니다.","못을 쓰지 않고 다리를 상판에 끼웁니다.","옻칠을 얇게 여러 번 올립니다."]),
+ cheorwon:M("짚풀","jip",2,28000,"짚 바구니 엮기","완성한 바구니를 가져갑니다","벼를 거둔 뒤에 시작되는 두 번째 농사",["짚은 쌀을 털고 남은 줄기입니다. 신발, 그릇, 지붕이 모두 여기서 나왔습니다.","두 손바닥을 비비는 힘이 고르면 풀도 밧줄만큼 단단해집니다."],["짚을 골라 길이를 맞춥니다.","두 가닥을 비벼 새끼를 꼽니다.","날줄 사이로 씨줄을 엮어 올립니다.","테두리를 감아 손잡이를 답니다."]),
+ taean:M("옹기","onggi",1,38000,"작은 옹기 빚기","구운 뒤 약 5주 후에 택배로 보냅니다","숨 쉬는 그릇, 장독대의 과학",["옹기 벽에는 눈에 보이지 않는 구멍이 있습니다. 물은 막고 공기는 통하게 해서 장이 천천히 익습니다.","흙띠를 쌓아 두드리면 소리로 벽의 두께를 가늠할 수 있습니다."],OG),
+ daegwallyeong:M("삼베","sambe",3,30000,"베틀로 컵받침 짜기","짠 컵받침 두 장을 가져갑니다","여름을 견디게 한 거친 천",["삼베는 삼 줄기 껍질을 실처럼 가늘게 쪼개 이어 짠 천입니다. 땀을 빨리 말려 여름옷이 되었습니다.","실 한 올을 잇는 데서 한 필을 짜기까지 온 마을이 함께했습니다. 그래서 길쌈에는 노래가 따라다녔습니다."],["삼 껍질을 손톱으로 가늘게 쪼갭니다.","끝과 끝을 비벼 긴 실로 잇습니다.","베틀에 걸어 북을 좌우로 보냅니다.","천을 물에 빨아 볕에 바랩니다."]),
+ donghae:M("흑자","heukja",1,42000,"검은 찻잔 빚기","구운 뒤 약 5주 후에 택배로 보냅니다","불이 만든 검은빛, 덜 알려진 도자기",["흑자는 철이 많은 유약을 입혀 검게 구운 자기입니다. 고려 때는 귀한 찻잔으로, 조선 때는 술병과 양념 단지로 썼습니다.","물이 새지 않고 색이 배지 않아 부엌에서 오래 쓰였습니다."],["흙을 쌓아 올려 모양의 바탕을 만듭니다.","물레를 돌리며 벽을 고르게 폅니다.","철이 많은 유약을 입힙니다.","가마 속 불과 산소가 검은빛을 냅니다."]),
+ jeju:M("감물 염색","gam",4,35000,"감물 손수건 물들이기","물들인 손수건을 가져가 집에서 색을 더 냅니다","덜 익은 감과 햇볕이 만드는 색",["제주에서는 풋감 즙으로 물들인 갈옷을 입고 밭일을 했습니다. 빳빳해서 몸에 붙지 않고 때도 덜 탑니다.","감물은 처음에는 색이 거의 없습니다. 볕에 널고 물 적시기를 되풀이해야 흙빛이 올라옵니다."],["풋감을 으깨 즙을 냅니다.","천을 주물러 감물을 먹입니다.","볕에 널어 말립니다.","물을 적셔 다시 말릴수록 색이 짙어집니다."]),
+ tongyeong:M("나전칠기","najeon",1,45000,"자개 손거울 꾸미기","완성한 손거울을 가져갑니다","바다의 빛을 나무에 옮기는 일",["나전칠기는 조개껍데기를 얇게 갈아 무늬로 붙이고 옻칠로 마감한 공예입니다.","통영에는 조선 수군의 물건을 만들던 공방이 모여 있었습니다. 그 솜씨가 지금의 나전으로 이어졌습니다."],["나무 바탕에 옻칠을 올립니다.","자개를 실처럼 가늘게 켭니다.","한 토막씩 끊어 붙여 무늬를 만듭니다.","옻을 덧칠하고 갈아 자개 빛을 드러냅니다."]),
+ hwasun:M("채상","chaesang",1,36000,"채상 컵받침 엮기","완성한 컵받침 두 장을 가져갑니다","대나무로 짠 비단 상자",["채상은 얇게 뜬 대나무에 색을 들여 무늬를 맞춰 엮은 상자입니다. 옷과 귀한 물건을 담았고 혼수로도 보냈습니다.","대오리가 고르지 않으면 무늬가 어긋납니다. 엮기보다 얇게 뜨는 데 더 오래 걸립니다."],["대나무를 쪼개 종이처럼 얇게 뜹니다.","대오리에 빨강, 노랑, 파랑을 들입니다.","가로세로로 엮어 무늬를 맞춥니다.","모서리를 접고 비단 테를 둘러 상자를 세웁니다."]),
+ ulsan:M("옹기","onggi",1,35000,"발효 단지 빚기","구운 뒤 약 5주 후에 택배로 보냅니다","마을 전체가 가마가 된 곳",["옹기는 만든 지역의 볕과 기온에 따라 배가 부른 정도와 입 크기가 다릅니다.","남쪽 옹기는 볕이 강해 장이 넘치지 않도록 어깨를 넓히고 입을 좁혔습니다."],OG),
+ sinan:M("쪽 염색","jjok",1,33000,"쪽빛 스카프 물들이기","물들인 스카프를 가져갑니다","풀잎에서 꺼낸 바다색",["쪽은 초록 풀이지만 물을 들이면 파란색이 됩니다. 항아리에서 꺼낸 천이 공기를 만나는 순간 색이 바뀝니다.","나주는 영산강 물과 따뜻한 날씨 덕분에 쪽과 뽕나무가 잘 자란 고장입니다."],["쪽잎을 물에 우려 염료를 만듭니다.","천을 담가 고루 주무릅니다.","공기에 널면 초록이 파랑으로 바뀝니다.","담그고 널기를 되풀이해 색을 깊게 합니다."]),
+ hapcheon:M("도자기","sabal",1,40000,"찻사발 빚기","구운 뒤 약 5주 후에 택배로 보냅니다","꾸미지 않아 더 어려운 그릇",["산청과 합천은 도자기 흙인 고령토가 나는 땅입니다. 조선 초기 분청사기를 굽던 가마터도 남아 있습니다.","이곳의 찻사발은 일부러 꾸미지 않은 선과 손에 잡히는 온기를 귀하게 여깁니다."],["흙을 쌓아 올려 모양의 바탕을 만듭니다.","물레를 돌리며 벽을 고르게 폅니다.","맑은 유약을 입힙니다.","장작 가마에서 구워 색을 냅니다."]),
+ boseong:M("옹기","onggi",1,38000,"옹기 찻잔 빚기","구운 뒤 약 5주 후에 택배로 보냅니다","차 향을 머금는 흙그릇",["보성 옹기는 산화철이 든 붉은 흙으로 빚습니다. 구우면 은은한 갈색이 납니다.","나뭇재와 삭은 낙엽으로 만든 잿물은 화학 유약보다 광택이 낮고 손에 닿는 느낌이 부드럽습니다."],OG)
+};
+for(const k in MAKERS)MAKERS[k].shop=(PLACES[k].town||PLACES[k].region)+" 시연 공방";
+const SESSIONS=[["10:00",600],["14:00",840]], CAP=8;
+
+/* 공예품: 상품·가격·재고는 예시, 설명은 공예에 관한 일반 정보. stock이 null이면 주문 제작.
+   칸 순서: 지역, 이름, 가격, 재고, 제작 기간, 그림, 그림 색, 설명, 손질법 */
+const GOODS=[
+ ["inje","옻칠 찻상",180000,null,"주문 뒤 약 4주","soban","","상판과 다리를 못 없이 끼워 맞춘 1인용 상입니다. 옻칠이 물과 열을 막아 뜨거운 찻주전자를 바로 올려도 됩니다.","젖은 천으로 닦고 바로 마른 천으로 훔치세요."],
+ ["inje","느티나무 찻잔 받침",15000,14,"바로 발송","coaster","","느티나무는 물결 같은 나뭇결이 또렷해 전통 가구에 즐겨 썼습니다. 결이 달라 같은 무늬가 하나도 없습니다.","물에 담가 두지 마세요."],
+ ["cheorwon","짚 달걀 꾸러미 장식",12000,9,"바로 발송","egg","","달걀 열 개를 짚으로 감싸 나르던 옛 포장입니다. 짚이 충격을 흡수해 장에 갈 때도 깨지지 않았습니다.","습기가 없는 곳에 두세요."],
+ ["cheorwon","손잡이 짚 바구니",54000,3,"바로 발송","basket","","새끼를 날줄로 세우고 짚을 엮어 올렸습니다. 바람이 통해 마늘이나 감자를 담아 두기 좋습니다.","젖으면 그늘에서 말리세요."],
+ ["taean","소금 단지",32000,6,"바로 발송","jar","","옹기 벽의 작은 구멍으로 습기가 빠져 소금이 덜 뭉칩니다. 간수를 빼는 데도 썼습니다.","세제 대신 뜨거운 물로 헹구세요."],
+ ["taean","발효용 옹기 5리터",95000,null,"주문 뒤 약 6주","bigjar","","김치나 된장을 담는 크기입니다. 공기가 드나들어 발효가 고르게 되고 냄새가 갇히지 않습니다.","처음 쓰기 전에 쌀뜨물로 우려내세요."],
+ ["daegwallyeong","삼베 행주 두 장",16000,11,"바로 발송","cloth","","올 사이가 넓어 빨리 마르고 냄새가 덜 납니다. 쓸수록 부드러워져 그릇 물기를 닦기 좋습니다.","삶아 빨면 오래 씁니다."],
+ ["daegwallyeong","삼베 홑이불",240000,null,"주문 뒤 약 8주","roll","","몸에 붙지 않고 바람이 통하는 여름 이불입니다. 풀을 먹이면 더 빳빳하고 시원합니다.","찬물에 손빨래하고 그늘에서 말리세요."],
+ ["donghae","흑자 찻사발",58000,5,"바로 발송","bowl","#23262B","검은 유약 위로 갈색과 푸른빛이 번집니다. 거품 낸 말차의 초록이 가장 또렷하게 보이는 색입니다.","부드러운 수세미로 닦으세요."],
+ ["donghae","흑자 꽃병",120000,null,"주문 뒤 약 6주","vase","#2B2A30","서민이 술병으로 쓰던 모양에서 따왔습니다. 가마 자리에 따라 빛깔이 달라 똑같은 병이 나오지 않습니다.","물을 비운 뒤 뒤집어 말리세요."],
+ ["jeju","갈천 손가방",45000,5,"바로 발송","bag","","감물을 들인 천은 빳빳하고 물이 덜 스밉니다. 햇볕을 볼수록 색이 짙어져 쓰는 사람마다 빛깔이 달라집니다.","식초나 레몬이 묻으면 얼룩이 생깁니다."],
+ ["jeju","갈천 책갈피",9000,0,"다시 들어오면 바로 발송","mark","","옷을 짓고 남은 갈천으로 만듭니다. 세 장마다 물들인 횟수가 달라 색의 변화를 볼 수 있습니다.","젖은 손으로 만지지 마세요."],
+ ["tongyeong","나전 보석함",390000,null,"주문 뒤 약 12주","najeonbox","","자개를 가늘게 켜 끊어 붙인 기하무늬 상자입니다. 보는 각도에 따라 분홍, 초록, 파랑으로 빛이 바뀝니다.","부드러운 마른 천으로만 닦으세요."],
+ ["tongyeong","자개 손거울",38000,8,"바로 발송","mirror","","전복 껍데기 자개로 꽃무늬를 넣었습니다. 껍데기마다 빛이 달라 무늬가 같아도 색은 다릅니다.","햇빛에 오래 두지 마세요."],
+ ["hwasun","채상 삼합 상자",320000,null,"주문 뒤 약 10주","bamboo","","크기가 다른 상자 세 개가 겹쳐 들어갑니다. 대오리에 색을 들여 엮은 무늬는 복과 장수를 비는 뜻을 담았습니다.","습기가 많으면 뚜껑을 열어 두세요."],
+ ["hwasun","채상 컵받침 네 장",28000,10,"바로 발송","weave","","종이처럼 얇게 뜬 대나무를 두 겹으로 엮었습니다. 가볍고 물기를 금방 말립니다.","젖으면 세워서 말리세요."],
+ ["ulsan","옹기 뚝배기",24000,12,"바로 발송","pot","","불에 올려도 천천히 데워지고 오래 식지 않습니다. 찌개를 상에 옮겨도 한참 끓습니다.","갑자기 찬물을 붓지 마세요."],
+ ["ulsan","옹기 물병",42000,4,"바로 발송","vase","#7A4A2C","벽의 작은 구멍으로 물이 조금씩 날아가며 열을 빼앗아 속의 물이 시원합니다.","입구가 좁으니 굵은소금을 넣고 흔들어 씻으세요."],
+ ["sinan","쪽빛 무명 스카프",52000,6,"바로 발송","scarf","#1D4E8F","담그고 널기를 여러 번 되풀이해 얻은 깊은 파랑입니다. 옛사람은 쪽물 들인 천이 벌레를 덜 탄다고 여겼습니다.","처음 몇 번은 따로 빠세요."],
+ ["sinan","쪽 농담 손수건 세 장",27000,9,"바로 발송","cloth3","","한 번, 네 번, 여덟 번 담근 천을 한 묶음으로 엮었습니다. 하늘색에서 남색까지 쪽빛의 변화를 볼 수 있습니다.","중성세제를 쓰고 그늘에서 말리세요."],
+ ["hapcheon","분청 찻사발",75000,3,"바로 발송","bowl","#CDBFA4","흙빛 바탕에 맑은 유약이 얇게 흘렀습니다. 쓸수록 잔금에 찻물이 들어 색이 깊어집니다.","첫 사용 전에 따뜻한 물에 담가 두세요."],
+ ["hapcheon","백자 접시",34000,10,"바로 발송","plate","#F4F3EC","무늬 없이 선과 빛깔만 남긴 접시입니다. 아주 옅은 푸른 기가 돌아 음식 색을 살립니다.","겹쳐 둘 때 천을 끼우세요."],
+ ["boseong","옹기 찻잔 두 개",36000,7,"바로 발송","cups","","흙이 열을 천천히 전해 뜨거운 차를 담아도 손이 덜 뜨겁습니다. 녹차의 떫은맛이 부드럽게 느껴집니다.","세제 없이 물로만 헹구세요."],
+ ["boseong","장독 20리터",190000,null,"주문 뒤 약 8주","bigjar","","간장과 된장을 담는 집안 장독입니다. 잿물을 입혀 구워 비와 볕을 맞으며 오래 견딥니다.","볕이 들고 바람이 통하는 곳에 두세요."]
+].map((a,i)=>({id:"n"+i,p:a[0],n:a[1],price:a[2],stock:a[3],lead:a[4],art:a[5],col:a[6],d:a[7],care:a[8]}));
+const SHIP=3500;
+
+/* 한복 대여: 전부 예시. outdoor: yes 가능 / cond 조건부 / no 절경에서는 불가 */
+const SIZES=[["kid","어린이","키 100~140cm"],["s","소","키 155cm까지, 가슴 85cm까지"],["m","중","키 165cm까지, 가슴 95cm까지"],["l","대","키 175cm까지, 가슴 105cm까지"],["xl","특대","키 185cm까지, 가슴 120cm까지"]];
+const HANBOK={
+ inje:{shop:"인제 시연 한복점",off:[1],st:{kid:2,s:3,m:4,l:3,xl:1},pr:[20000,30000,42000],back:"빌린 곳에 반납",outdoor:"cond",out:"자작나무숲 촬영 가능. 산길이라 치맛단을 묶는 끈과 등산화를 함께 써야 합니다.",c:["#F4F6F5","#2F5D8C","#B8274C"]},
+ cheorwon:{shop:"철원 시연 한복점",off:[2],st:{kid:2,s:2,m:4,l:2,xl:1},pr:[18000,28000,38000],back:"빌린 곳에 반납",outdoor:"no",out:"가게 마당과 마을 길에서만 촬영할 수 있습니다. 주상절리길은 좁고 계단이 많아 입고 들어갈 수 없습니다.",c:["#F0C24B","#7A2E4D","#1D3F6E"]},
+ taean:{shop:"태안 시연 한복점",off:[1],st:{kid:3,s:3,m:3,l:3,xl:2},pr:[18000,28000,38000],back:"빌린 곳 또는 신두리 주차장 앞 반납함(예시)",outdoor:"yes",out:"사구 탐방로 데크 위에서 촬영할 수 있습니다. 모래언덕에는 들어갈 수 없습니다.",c:["#F7E9C0","#B8274C","#3F6B52"]},
+ daegwallyeong:{shop:"평창 시연 한복점",off:[3],st:{kid:2,s:3,m:4,l:3,xl:2},pr:[20000,30000,42000],back:"빌린 곳에 반납",outdoor:"yes",out:"목장 산책로에서 촬영할 수 있습니다. 겨울에는 누비 겉옷을 무료로 빌려줍니다.",c:["#FFFFFF","#C94F6D","#1D3F6E"]},
+ donghae:{shop:"동해 시연 한복점",off:[1],st:{kid:2,s:2,m:3,l:2,xl:1},pr:[18000,27000,37000],back:"빌린 곳에 반납",outdoor:"yes",out:"호수 둘레길에서 촬영할 수 있습니다. 놀이 시설은 입은 채로 탈 수 없습니다.",c:["#DDF0EC","#2E8C86","#F0C24B"]},
+ jeju:{shop:"제주 시연 한복점",off:[4],st:{kid:3,s:3,m:4,l:3,xl:1},pr:[20000,32000,45000],back:"빌린 곳 또는 산방산 주차장 앞 반납함(예시)",outdoor:"cond",out:"용머리해안 입구와 산방산 자락에서 촬영할 수 있습니다. 바위 구간은 짧은 치마 한복만 가능합니다.",c:["#F5E3C8","#8A4B2A","#2E8C86"]}
+,
+ tongyeong:{shop:"통영 시연 한복점",off:[1],st:{kid:2,s:3,m:4,l:3,xl:1},pr:[20000,30000,42000],back:"빌린 곳에 반납",outdoor:"no",out:"통영 시내와 항구 둘레에서만 촬영할 수 있습니다. 배를 타고 소매물도로 가져갈 수 없습니다.",c:["#F3F0FA","#5B3F8C","#2E8C86"]},
+ hwasun:{shop:"담양 시연 한복점",off:[1],st:{kid:2,s:3,m:4,l:3,xl:2},pr:[18000,28000,38000],back:"빌린 곳에 반납",outdoor:"cond",out:"대숲과 화순적벽 전망대에서 촬영할 수 있습니다. 투어 버스에서는 치마를 묶어야 합니다.",c:["#EAF3DF","#3F6B52","#B8274C"]},
+ ulsan:{shop:"울주 시연 한복점",off:[1],st:{kid:2,s:2,m:3,l:3,xl:1},pr:[18000,28000,38000],back:"빌린 곳에 반납",outdoor:"no",out:"옹기마을 안에서만 촬영할 수 있습니다. 간월재는 왕복 12km 산길이라 입고 오를 수 없습니다.",c:["#FBE9B7","#8A4B2A","#1D3F6E"]},
+ sinan:{shop:"나주 시연 한복점",off:[1],st:{kid:2,s:3,m:3,l:2,xl:1},pr:[18000,28000,38000],back:"빌린 곳에 반납",outdoor:"no",out:"나주 읍성 둘레에서만 촬영할 수 있습니다. 배를 타고 홍도로 가져갈 수 없습니다.",c:["#DCE8F5","#1D4E8F","#F0C24B"]},
+ hapcheon:{shop:"산청 시연 한복점",off:[1],st:{kid:2,s:2,m:4,l:3,xl:1},pr:[18000,28000,38000],back:"빌린 곳에 반납",outdoor:"yes",out:"황매산 평원 산책로에서 촬영할 수 있습니다. 바람이 강해 속바지를 함께 빌려줍니다.",c:["#FFFFFF","#C94F6D","#3F6B52"]},
+ boseong:{shop:"보성 시연 한복점",off:[1],st:{kid:3,s:3,m:4,l:3,xl:2},pr:[18000,28000,38000],back:"빌린 곳에 반납",outdoor:"yes",out:"차밭 산책로에서 촬영할 수 있습니다. 차나무 사이로는 들어갈 수 없습니다.",c:["#F6F4E4","#4C8547","#B8274C"]}
+};
+const RENT=[["2시간",120],["4시간",240],["하루(18시까지)",0]];
+const LUNCH=12000;
+
+/* 공휴일(월·화 휴무 예외 계산용). 해가 바뀌면 추가하세요. */
+const HOLI={"2026-12-25":1,"2027-01-01":1,"2027-02-06":1,"2027-02-07":2,"2027-02-08":1,"2027-02-09":1,"2027-03-01":1,"2027-05-05":1,"2027-05-13":1,"2027-06-06":1,"2027-08-15":1,"2027-08-16":1,"2027-09-14":1,"2027-09-15":2,"2027-09-16":1,"2027-10-03":1,"2027-10-04":1,"2027-10-09":1,"2027-10-11":1,"2027-12-25":1,"2027-12-27":1}; // 2 = 설날·추석 당일
+
+/* ═══════════ 2. 도구 ═══════════ */
+const $=s=>document.querySelector(s), IDS=Object.keys(PLACES), DAY="일월화수목금토";
+const won=n=>n.toLocaleString("ko-KR")+"원", hm=m=>Math.floor(m/60)+":"+String(m%60).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const D=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>iso(new Date()), nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const maxDay=()=>add(today(),180);
+const say=s=>{const d=D(s);return `${d.getMonth()+1}월 ${d.getDate()}일(${DAY[d.getDay()]})`};
+const diff=s=>Math.round((D(s)-D(today()))/864e5);
+const rnd=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;return(h>>>0)/4294967296};
+const offText=o=>o.map(x=>DAY[x]+"요일").join(", ");
+
+/* 저장: 막힌 브라우저에서는 창을 닫을 때까지만 유지 */
+const KEY="ieumjigi-v2", PKEY="ieumjigi-v1-photo"; let saveOK=true, DB={bk:[]}, PHOTO={};
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&Array.isArray(v.bk))DB=v}catch(e){saveOK=false}
+try{PHOTO={...PHOTO_IN_FILE,...(JSON.parse(localStorage.getItem(PKEY)||"{}")||{})}}catch(e){PHOTO={...PHOTO_IN_FILE}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));saveOK=true}catch(e){saveOK=false}};
+const live=t=>DB.bk.filter(b=>b.type===t&&!b.off);
+
+/* ═══════════ 3. 규칙 ═══════════ */
+function sceneStatus(id,s){
+  const d=D(s),w=d.getDay(),m=d.getMonth()+1,md=m*100+d.getDate(),h=HOLI[s],r={open:true,from:540,last:990,close:1020};
+  const no=t=>({open:false,why:t});
+  if(id==="inje"){ if(md>=302&&md<=430)return no("3월 2일~4월 30일은 산불 예방 통제 기간");
+    if((w===1||w===2)&&!h)return no("월·화요일 휴무"); const su=m>=5&&m<=10; r.last=su?900:840;r.close=su?1080:1020; }
+  if(id==="cheorwon"){ if(w===2)return no("화요일 휴무"); const wi=m===12||m<=2; r.last=wi?900:960; r.close=wi?1020:1080; }
+  if(id==="taean"){ if(w===1)return no("월요일 휴무"); if(md===101||h===2)return no("명절·새해 첫날 휴무"); const su=m>=3&&m<=10; r.close=su?1080:1020; r.last=r.close-90; }
+  if(id==="daegwallyeong"){ const su=m>=5&&m<=10; r.last=su?1020:990; r.close=su?1080:1050; }
+  if(id==="donghae"){ if(w===1&&!h)return no("월요일 휴무"); if(w===2&&HOLI[add(s,-1)])return no("월요일 공휴일 다음 날 휴무"); r.from=570;r.last=990;r.close=1050; }
+  const mo=d.getMonth()+1, sun=mo>=11||mo<=2?1040:mo===3||mo===10?1090:1140;
+  if(id==="tongyeong"||id==="sinan"){ const f=PLACES[id].ferry; r.from=f.arr;r.last=f.arr;r.close=f.back }
+  if(id==="hwasun"){ if(mo<5||mo>8)return no("버스투어 운영 기간(2026년 기준 5월 2일~8월 30일)이 아님"); if(w===1||w===2)return no("버스투어가 없는 월·화요일"); r.slots=mo===5?[600,660,780,870]:[600,840]; r.from=600;r.last=r.slots[r.slots.length-1];r.close=1080; }
+  if(id==="ulsan"){ r.from=480;r.close=sun;r.last=sun-270; }
+  if(id==="hapcheon"){ r.from=480;r.close=sun;r.last=sun-120; }
+  if(id==="boseong"){ r.close=mo>=3&&mo<=10?1080:1020; r.last=r.close-75; }
+  return r;
+}
+function seats(id,s,t){ // 남은 자리
+  const m=MAKERS[id]; if(s<today()||s>maxDay()||m.off.includes(D(s).getDay()))return -1;
+  const ses=SESSIONS.find(x=>x[0]===t); if(s===today()&&ses[1]<nowM()+60)return -1;
+  const base=CAP-Math.floor(rnd(id+s+t)*(CAP+1.6));
+  return Math.max(0,Math.max(0,base)-live("craft").filter(b=>b.ref===id&&b.date===s&&b.time===t).reduce((a,b)=>a+b.n,0));
+}
+function sizeLeft(id,s,z){ const h=HANBOK[id]; if(s<today()||s>maxDay()||h.off.includes(D(s).getDay()))return -1;
+  const base=Math.max(0,h.st[z]-Math.floor(rnd("h"+id+s+z)*2));
+  return base-live("hanbok").filter(b=>b.ref===id&&b.date===s).reduce((a,b)=>a+(b.sizes[z]||0),0); }
+const allSizes=(id,s)=>SIZES.reduce((a,z)=>a+Math.max(0,sizeLeft(id,s,z[0])),0);
+const stock=g=>g.stock===null?Infinity:g.stock-live("goods").filter(b=>b.ref===g.id).reduce((a,b)=>a+b.n,0);
+const pickGood=(id,n)=>GOODS.filter(g=>g.p===id&&stock(g)>=n).sort((a,b)=>(a.stock===null)-(b.stock===null)||a.price-b.price)[0];
+const refund=b=>{const d=diff(b.date);return d>=3?1:d>=1?.5:0};
+
+/* ═══════════ 4. 코스 만들기 ═══════════ */
+const KN={craft:"공예 체험",goods:"공예품 구매",hanbok:"한복",view:"절경"};
+const KC={craft:"#B8274C",goods:"#F0C24B",hanbok:"#7A4B8C",view:"#2E8C86",lunch:"#C3CFCD",move:"#fff"};
+/* kinds를 하루에 배치해 본다. late=false면 공방 먼저, true면 절경 먼저 */
+function plan(id,kinds,late,s,n){
+  const p=PLACES[id],mk=MAKERS[id],hb=HANBOK[id],has=k=>kinds.includes(k),st=[],book={};
+  const fail=(k,why)=>({fail:true,k,why});
+  let t=540,cost=0,ate=false,at=null;
+  if(p.ferry&&has("view")){ const f=p.ferry;
+    if(kinds.length>1||late)return fail(kinds.find(k=>k!=="view")||"view","배 시간 때문에 섬과 같은 날 넣을 수 없어 1박 2일을 권함");
+    if(s===today()&&nowM()>f.out-60)return fail("view","오늘 떠날 배가 이미 출발함");
+    t=f.out-30; st.push({k:"move",a:t,b:f.out,title:p.region==="신안"?"목포에서 배 타기":"통영에서 배 타기",sub:`${f.port}, ${hm(f.out)} 출항 기준`,c:0});
+    st.push({k:"view",a:f.arr,b:f.back,title:p.name,sub:`걷기 ${p.level}. 배 왕복 어림`,c:p.fee}); st.push({k:"lunch",a:f.back,b:f.back,title:"섬에서 나오는 배",sub:`${hm(f.back)} 출항 기준. 점심은 섬에서 먹거나 준비, 1인 예상`,c:LUNCH}); st.push({k:"move",a:f.home,b:f.home,title:"항구에 도착",sub:"바다 사정에 따라 늦어질 수 있음",c:0});
+    return {id,kinds,late,date:s,n,st,cost:p.fee+LUNCH,book:{},key:id+"view"};
+  }
+  if(s===today())t=Math.max(t,Math.ceil((nowM()+60)/30)*30);
+  const put=(k,len,title,sub,c=0)=>{st.push({k,a:t,b:t+len,title,sub,c});t+=len;cost+=c};
+  const go=(to)=>{if(at&&at!==to){t+=(at==="view"||to==="view")?p.move:10}at=to};
+  const lunch=()=>{if(!ate){put("lunch",60,"점심",`${p.town||p.region} 근처에서 식사, 1인 예상 비용`,LUNCH);ate=true}};
+  const work=has("craft")||has("goods"), scene=has("view")||has("hanbok");
+  if(late&&!(work&&scene)){t=Math.max(t,780);ate=true}
+  function doWork(){
+    if(has("craft")){
+      const ses=SESSIONS[late?1:0],left=seats(id,s,ses[0]);
+      if(left<0)return fail("craft",mk.off.includes(D(s).getDay())?`공방 휴무(${offText(mk.off)})`:"예약할 수 있는 시간이 지남");
+      if(left<n)return fail("craft",left?`${ses[0]} 체험은 ${left}자리만 남음`:`${ses[0]} 체험 마감`);
+      if(!ate&&t>=660&&t+70<=ses[1])lunch();
+      go("shop"); if(t>ses[1])return fail("craft","절경을 보고 나면 체험 시작 시간에 늦음");
+      t=ses[1]; put("craft",mk.mins,mk.cls,mk.shop,mk.price); book.craft={time:ses[0]};
+    }
+    if(has("goods")){
+      const g=pickGood(id,n); if(!g)return fail("goods","재고 부족");
+      if(!has("craft")){if(!ate&&t>=690)lunch();t=Math.max(t,600)}
+      go("shop"); put("goods",30,`${g.n} 고르기`,g.stock===null?`주문 제작, ${g.lead} 받음`:`${mk.shop}에서 1인 1점`,g.price); book.goods=g.id;
+    }
+  }
+  function doScene(){
+    let h=null;
+    if(has("hanbok")){
+      if(hb.off.includes(D(s).getDay()))return fail("hanbok",`한복점 휴무(${offText(hb.off)})`);
+      if(allSizes(id,s)<n)return fail("hanbok","빌릴 수 있는 한복이 모자람");
+      if(!ate&&t>=690)lunch();
+      go("hb"); t=Math.max(t,540);
+      put("hanbok",30,"한복 고르고 갈아입기",hb.shop); h={a:t};
+      if(!has("view")||hb.outdoor==="no")put("hanbok",90,"한복 입고 사진 찍기",hb.outdoor==="no"?"가게 마당과 마을 길":"가게 둘레");
+      if(hb.outdoor==="no"||!has("view"))ret();
+    }
+    function ret(){
+      go("hb"); const use=t-h.a; let i=use<=120?0:use<=240?1:2;
+      put("hanbok",20,"한복 반납",hb.back.startsWith("빌린 곳에")?hb.shop:hb.back,hb.pr[i]);
+      h.i=i; book.hanbok={start:h.a,opt:i};
+    }
+    if(has("view")){
+      const o=sceneStatus(id,s); if(!o.open)return fail("view",o.why);
+      if(!ate&&t>=690&&(!h||h.i!==undefined))lunch();
+      go("view"); t=Math.max(t,o.from); if(o.slots)t=o.slots.find(x=>x>=t)||1440;
+      if(t>o.last)return fail("view",`입장 마감(${hm(o.last)}) 뒤에 도착함`);
+      if(t+p.stay>o.close)return fail("view",`문 닫는 시각(${hm(o.close)}) 전에 다 볼 수 없음`);
+      put("view",p.stay,p.name,`걷기 ${p.level}. ${o.slots?hm(t)+" 버스투어(따로 예약)":hm(o.last)+(p.region==="울산"||p.region==="합천"?"까지 출발 권장":"까지 입장")}`,p.fee);
+      if(h&&h.i===undefined)ret();
+    }
+    if(has("hanbok")&&t>1080)return fail("hanbok","한복점이 닫기 전에 반납할 수 없음");
+  }
+  const seq=(late&&scene)?[doScene,doWork]:[doWork,doScene];
+  for(const f of seq){const r=f(); if(r)return r}
+  if(!ate&&t>=690&&t<=930)lunch();
+  if(t>1110)return fail(kinds[kinds.length-1],"하루 안에 끝나지 않음");
+  return {id,kinds,late,date:s,n,st,cost,book,key:id+kinds.join("")+late};
+}
+const subsets=a=>a.reduce((r,x)=>r.concat(r.map(y=>[...y,x])),[[]]).filter(x=>x.length);
+function recommend(q){
+  const ids=q.region==="all"?IDS:[q.region], month=D(q.date).getMonth()+1, all=[];
+  for(const id of ids)for(const k of subsets(q.kinds))for(const late of[false,true]){
+    const c=plan(id,k,late,q.date,q.n); if(c.fail)continue;
+    c.good=PLACES[id].best.includes(month); c.score=k.length*100+(c.good?20:0)-c.cost/8000+(late?0:2); all.push(c)}
+  const fit=all.filter(c=>c.cost<=q.budget), out=[];
+  if(fit.length){ const top=Math.max(...fit.map(c=>c.kinds.length)); let pool=fit.filter(c=>c.kinds.length>=Math.max(1,top-1));
+    while(out.length<3&&pool.length){
+      const val=c=>c.score-(q.region==="all"?out.filter(o=>o.id===c.id).length*130:0)-out.filter(o=>o.id===c.id&&o.kinds.join()===c.kinds.join()).length*40;
+      pool.sort((a,b)=>val(b)-val(a)); out.push(pool.shift());
+    } }
+  for(const c of out){ c.miss=q.kinds.filter(k=>!c.kinds.includes(k)).map(k=>{
+      const ks=q.kinds.filter(x=>x===k||c.kinds.includes(x)),r=[plan(c.id,ks,c.late,q.date,q.n),plan(c.id,ks,!c.late,q.date,q.n)],ok=r.find(x=>!x.fail);
+      return `${KN[k]}: ${ok?`넣으면 1인 ${won(ok.cost)}으로 ${ok.cost>q.budget?"예산을 넘음":"더 듭니다(다른 코스 참고)"}`:r[0].why}`}) }
+  return {out,min:all.length?Math.min(...all.map(c=>c.cost)):null};
+}
+
+/* ═══════════ 5. 그림 (모두 코드로 그림) ═══════════ */
+const svg=(w,h,s)=>`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+const R=(x,y,w,h,f,e="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+const P=(d,f,e="")=>`<path d="${d}" fill="${f}" ${e}/>`;
+const L=(d,c,w,e="")=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${e}/>`;
+const C=(x,y,r,f,e="")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const E=(x,y,a,b,f,e="")=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`;
+const SCENE={
+ inje(){let s=R(0,0,400,300,"#26496B")+P("M0 120 Q120 70 220 110 T400 90V300H0Z","#3B6583")+P("M0 235 Q200 205 400 240V300H0Z","#E6EEF1");
+  for(let i=0;i<30;i++){const b=i>13,x=b?(i-14)*26+rnd("x"+i)*12:i*30+rnd("y"+i)*14,w=b?9+rnd("w"+i)*7:5,base=b?262+rnd("b"+i)*38:240;
+   s+=R(x,0,w,base,b?"#F6F8F7":"#A9C0CB");if(b)for(let j=0;j<8;j++){const y=rnd("m"+i+j)*250;s+=R(x+(j%2?0:w*.45),y,w*.55,2.6,"#26313A")}}return svg(400,300,s)},
+ cheorwon(){let s=R(0,0,400,300,"#BFD5DB")+P("M0 90 Q200 60 400 95V300H0Z","#57705F");
+  s+=P("M160 110 Q230 170 180 215 T230 300H400V110Z","#2F7F94")+P("M190 112 Q255 170 205 215 T290 300H175 Q165 240 178 215 Q225 165 160 110Z","#5FB0BE");
+  const col=(x0,x1,top,f)=>{for(let x=x0;x<x1;x+=15){const y=top(x);s+=P(`M${x} ${y}l7 -6 8 6V300h-15Z`,f[Math.floor(rnd("c"+x)*f.length)])}};
+  col(0,150,x=>78+x*.3,["#4A5359","#5B656B","#3B4449"]);col(262,400,x=>150-(x-262)*.42,["#59636A","#444D53","#6A757B"]);
+  return svg(400,300,s+L("M0 172 Q80 178 148 196","#F0C24B",5)+L("M0 158 Q80 164 148 182","#F0C24B",2)+[10,40,70,100,130].map(x=>L(`M${x} ${160+x*.17}v14`,"#F0C24B",2)).join(""))},
+ taean(){let s=R(0,0,400,300,"#8FC0D3")+R(0,118,400,40,"#3F87A6")+P("M0 150 Q90 95 190 140 T400 125V300H0Z","#E9CE92")+P("M0 210 Q130 130 240 190 T400 170V300H0Z","#DDB96F")+P("M240 190 Q180 160 110 172 Q190 200 210 300H400V170 Q330 215 240 190Z","#C89D50");
+  for(let i=0;i<7;i++)s+=L(`M${-10+i*6} ${222+i*12} Q70 ${196+i*13} 150 ${214+i*13}`,"#C39A4F",2);
+  for(let i=0;i<12;i++){const x=300+i*9,y=292-rnd("g"+i)*14;s+=L(`M${x} ${y}q-3 -20 -10 -30M${x} ${y}q3 -22 9 -34`,"#5B7A46",2.4)}return svg(400,300,s)},
+ daegwallyeong(){let s=R(0,0,400,300,"#A9D3E8")+C(320,60,24,"#FFF4CF")+P("M0 140 Q110 80 230 130 T400 110V300H0Z","#8DB77A")+P("M0 190 Q150 120 290 180 T400 170V300H0Z","#6BA059")+P("M0 245 Q170 180 400 250V300H0Z","#4C8547");
+  for(const[x,y,z]of[[90,112,1],[205,120,.8],[340,122,1.05]]){s+=L(`M${x} ${y}V${y-72*z}`,"#fff",4*z);for(const a of[20,140,260]){const r=a*Math.PI/180;s+=L(`M${x} ${y-72*z}l${Math.sin(r)*36*z} ${-Math.cos(r)*36*z}`,"#fff",3*z)}}
+  for(const[x,y]of[[70,215],[110,228],[180,205],[250,222],[300,238],[215,250]])s+=E(x,y,12,8,"#FBFBF4")+C(x+12,y-3,4,"#33404A")+L(`M${x-5} ${y+6}v7M${x+5} ${y+6}v7`,"#33404A",2);return svg(400,300,s)},
+ donghae(){let s=R(0,0,400,300,"#CBE2EA")+P("M0 100 Q90 50 180 85 T400 60V300H0Z","#547A5F");
+  ["#C9CBC5","#B4B8B3","#A2A7A3","#8F9693"].forEach((c,i)=>{s+=P(`M0 ${100+i*22}L90 ${92+i*22} 170 ${108+i*20} 280 ${94+i*22} 400 ${104+i*21}V300H0Z`,c)});
+  return svg(400,300,s+P("M0 190 Q90 168 210 178 T400 186V300H0Z","#1FA08F")+P("M0 214 Q140 192 260 204 T400 214V300H0Z","#3DBFA9")+L("M60 238h70M170 256h110M300 232h50M30 276h60","#9CE3D3",3)+P("M0 300V276Q60 256 120 300Z","#7D6BA8"))},
+ jeju(){let s=R(0,0,400,300,"#9FCBDD")+R(0,170,400,130,"#1E7490");const cs=["#8C6239","#B98A4E","#75502F","#CFA566","#9C6F40","#5F432C","#C29557"];
+  cs.forEach((c,i)=>{const y=40+i*28;s+=P(`M0 ${y} C70 ${y-34} 130 ${y+34} 200 ${y+4+i*3} S300 ${y+50} ${330-i*8} ${y+60} L${300-i*10} 300H0Z`,c)});
+  cs.forEach((c,i)=>{const y=52+i*28;s+=L(`M0 ${y} C70 ${y-34} 130 ${y+34} 200 ${y+4+i*3} S290 ${y+48} ${312-i*8} ${y+58}`,"#4B3422",1.6,'opacity=".55"')});
+  return svg(400,300,s+P("M0 300V262Q120 236 230 268T400 262V300Z","#2F93AC")+L("M150 270q60 -14 110 4M300 262q40 -8 90 2","#E8F6F8",3))},
+ tongyeong(){let s=R(0,0,400,300,"#8CCBE6")+R(0,130,400,170,"#1C7FB0")+P("M0 300V150Q40 96 110 104T230 150Q262 176 268 300Z","#EFEBDF")+P("M0 162Q40 88 110 96T238 148Q200 150 170 138T90 128 0 178Z","#5E9A4E");
+  for(let i=0;i<11;i++)s+=L(`M${10+i*24} ${170-Math.sin(i/3)*22}l${4-i%3*4} ${70+i%4*16}`,"#C9BFA8",4);
+  s+=P("M286 300Q292 214 330 206T400 226V300Z","#EFEBDF")+P("M288 236Q300 200 334 198T400 218V236Q340 216 288 236Z","#5E9A4E")+R(330,140,20,62,"#fff")+R(326,134,28,8,"#C23B3B")+P("M332 134l8 -14 8 14Z","#C23B3B");
+  return svg(400,300,s+L("M150 280q40 -10 80 0M250 262q24 -8 44 0M30 290q40 -10 80 0","#CDEBF5",3))},
+ hwasun(){let s=R(0,0,400,300,"#CFE3EA")+P("M0 70Q80 30 170 52T400 40V210H0Z","#A9472F")+P("M0 72Q80 32 170 54T400 42V62Q290 60 170 76T0 96Z","#4C7048");
+  for(let i=0;i<9;i++)s+=L(`M0 ${104+i*12}Q120 ${92+i*12} 220 ${102+i*12}T400 ${92+i*12}`,i%2?"#8A3524":"#C76A48",i%3?3:6);
+  for(let i=0;i<22;i++){const x=rnd("h"+i)*400;s+=L(`M${x} ${80+rnd("i"+i)*40}l${rnd("j"+i)*8-4} ${40+rnd("k"+i)*50}`,"#6E281B",2)}
+  return svg(400,300,s+R(0,206,400,94,"#3E7F74")+P("M0 206H400Q300 250 170 236T0 250Z","#9C4A35",'opacity=".5"')+L("M40 262h90M180 278h120M280 250h70","#8CC2B6",3)+P("M330 300q-6 -60 14 -74q26 10 20 74Z","#2F5236")+P("M356 300q0 -44 22 -56q24 12 22 56Z","#3F6B45"))},
+ ulsan(){let s=R(0,0,400,300,"#A8CDE6")+P("M0 120Q70 60 140 92T260 70 400 110V300H0Z","#7F8F63")+P("M0 160Q110 100 210 146T400 130V300H0Z","#D9B55A")+P("M0 210Q140 160 260 196T400 190V300H0Z","#E6C870");
+  s+=P("M190 300Q230 240 214 200T236 148l10 0Q236 180 238 204T250 300Z","#A98A5B")+[0,1,2,3].map(i=>E(300,166-i*13,20-i*4,8,"#8D9196")).join("");
+  for(let i=0;i<46;i++){const x=rnd("u"+i)*400,y=236+rnd("v"+i)*64;if(x>180&&x<256)continue;s+=L(`M${x} ${y}q6 -18 14 -26`,"#B8913C",2)+E(x+15,y-29,3.4,8,"#FBF0CF",`transform="rotate(28 ${x+15} ${y-29})"`)}return svg(400,300,s)},
+ sinan(){let s=R(0,0,400,300,"#F2C9A6")+C(300,70,26,"#FBEBC8")+R(0,150,400,150,"#17889B");
+  const rock=(x,w,h,c)=>P(`M${x} 224L${x+w*.1} ${224-h*.55} ${x+w*.3} ${224-h*.9} ${x+w*.45} ${224-h} ${x+w*.65} ${224-h*.72} ${x+w*.85} ${224-h*.5} ${x+w} 224Z`,c)+P(`M${x+w*.45} ${224-h}L${x+w*.65} ${224-h*.72} ${x+w*.85} ${224-h*.5} ${x+w} 224H${x+w*.52}Z`,"#7E2C22")+E(x+w*.42,224-h+4,w*.17,9,"#4F7B4A");
+  s+=rock(-30,170,150,"#B4473A")+rock(140,64,86,"#C65B47")+rock(214,96,182,"#B4473A")+rock(320,110,104,"#A83E33");
+  return svg(400,300,s+R(0,222,400,78,"#1F9DAF")+L("M10 244h100M150 236h70M230 262h120M60 280h90M320 240h70","#A6E0E2",3)+P("M128 270h54l-10 14h-34Z","#fff")+R(146,256,18,14,"#1D3F6E"))},
+ hapcheon(){let s=R(0,0,400,300,"#B5D6EC")+P("M0 110Q60 74 120 84L170 48 214 82Q300 66 400 104V300H0Z","#7C9A7B")+P("M0 150Q130 104 250 138T400 134V300H0Z","#8FB26A")+P("M0 214Q150 160 400 204V300H0Z","#6E9A50");
+  for(let i=0;i<70;i++){const y=160+rnd("p"+i)*130,x=rnd("q"+i)*400;s+=E(x,y,8+(y-150)/9,5+(y-150)/16,["#E0568A","#C93F78","#F08BB0"][i%3])}return svg(400,300,s+L("M396 226Q280 214 210 178T120 152","#EADBB4",7))},
+ boseong(){let s=R(0,0,400,300,"#CBE4E6")+P("M0 80Q100 40 210 66T400 50V300H0Z","#7FA58A");for(let i=0;i<11;i++){const x=16+i*38;s+=P(`M${x} ${92+i%3*6}l12 -62 12 62Z`,i%2?"#2F5B3C":"#3C6D48")}
+  s+=P("M0 108Q140 70 400 112V300H0Z","#C9D58B");for(let i=0;i<9;i++){const y=112+i*(12+i*1.5),w=9+i*2.4;s+=L(`M-20 ${y+20}Q110 ${y-34} 220 ${y+4}T420 ${y-6}`,i%2?"#4C9143":"#65AC4F",w)}return svg(400,300,s)}
+};
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>"#"+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,"0")).join("");
+/* 작업 과정 그림 영상: T는 0~4 */
+const JAR="M255 90 Q250 80 262 76H378Q390 80 385 90 Q440 150 425 215 Q410 280 372 300H268Q230 280 215 215 Q200 150 255 90Z";
+const FILM={
+ soban(T){const a=cl(T),b=cl(T-1),c=cl(T-2),d=cl(T-3),w=mix("#D9B27C","#6E2B1C",d),top=150-20*c;let s=R(0,0,640,360,"#DCE7E3")+R(0,300,640,60,"#A9BDB5");
+  if(T<1){const x=130+300*Math.abs(Math.sin(a*Math.PI*2.5));s+=R(110,220,420,30,w)+R(90,250,460,16,"#7C5B3A")+P(`M${x} 218v-34h80l14 34Z`,"#8A5A34")+R(x+32,168,14,22,"#4E3420");for(let i=0;i<a*14;i++)s+=L(`M${130+i*28} ${292+i%3*8}q8 -14 16 0q-4 8 -9 2`,"#E8CFA0",4);return s}
+  s+=E(320,top,170,24,w)+E(320,top-7,170,24,mix("#E9C993","#8E3A25",d))+E(320,top-8,148,18,w);
+  [190,270,370,450].forEach((x,i)=>{const o=cl(b*4-i),dy=(1-c)*52;s+=`<g opacity="${o}">`+P(`M${x-11} ${top+12+dy}h22q14 50 -4 92q-2 18 10 26h-32q10 -10 4 -28q-14 -44 0 -90Z`,w)+`</g>`});
+  if(T>3){const x=160+320*(.5+.5*Math.sin(d*16));s+=P(`M${x} ${top-14}l46 -70 14 9 -42 72Z`,"#33404A")+R(x-6,top-22,26,12,"#6E2B1C")}return s},
+ jip(T){const b=cl(T-1),c=cl(T-2),d=cl(T-3);let s=R(0,0,640,360,"#E3E9E0")+R(0,300,640,60,"#B8C4AE");
+  if(T<1){const a=cl(T);for(let i=0;i<34;i++){const x=150+i*10,o=(1-a)*(rnd("j"+i)*90-45);s+=L(`M${x} ${290+o*.4}L${x+(1-a)*(rnd("k"+i)*80-40)} ${80+o}`,i%3?"#D8B65C":"#BF9A42",5)}return s+R(140,180,350,12*a,"#8A6A2C")}
+  if(T<2){for(const f of[0,Math.PI]){let p="M60 180";for(let x=60;x<=60+520*b;x+=6)p+=`L${x} ${180+Math.sin(x/17+f)*13}`;s+=L(p,f?"#BF9A42":"#DDBE68",15)}return s+E(70+520*b,196,34,16,"#E6B58F",'transform="rotate(-20 '+(70+520*b)+' 196)"')+E(84+520*b,162,34,16,"#D9A47C",'transform="rotate(18 '+(84+520*b)+' 162)"')}
+  const rows=Math.round(c*9);for(let i=0;i<13;i++)s+=L(`M${230+i*15} 292L${190+i*21.6} ${d>0?140:104}`,"#A9853A",5);
+  for(let r=0;r<rows;r++){const y=286-r*16,w=94+r*4;for(let k=-8;k<=8;k++)s+=E(320+k*w/8,y,w/14,7,(k+r)%2?"#DDBE68":"#BF9A42")}
+  if(d>0)s+=E(320,150,132*cl(d*2),11,"#8A6A2C")+L("M210 146Q320 10 430 146","#A9853A",12,`pathLength="1" stroke-dasharray="${cl(d*1.6-.4)} 1"`);return s},
+ onggi(T,k=["#7A5230","#4A2616"]){const a=cl(T),b=cl(T-1),c=cl(T-2),d=cl(T-3);let s=R(0,0,640,360,d?mix("#DCE6E8","#4A2A26",cl(d*2)-cl(d*2-1)):"#DCE6E8")+E(320,312,190,22,"#66757B")+E(320,304,180,18,"#8B9A9F");
+  if(T<1){const n=Math.ceil(a*9);for(let i=0;i<n;i++){const w=[56,72,88,100,106,104,94,78,64][i];s+=R(320-w,284-i*24,w*2*(i===n-1?cl(a*9-i):1),25,i%2?"#A9775A":"#B98768",'rx="12"')}return s}
+  s+=P(JAR,T<2?mix("#B08062","#A87557",b):"#A87557");
+  if(T<2)for(let i=0;i<6;i++){const y=120+i*30;s+=L(`M${240+Math.sin(T*22+i)*14} ${y}q80 16 160 0`,"#8F5F45",3,`opacity="${1-b*.5}"`)}
+  if(T>=2)s+=`<clipPath id="jc"><path d="${JAR}"/></clipPath><g clip-path="url(#jc)">`+P(`M190 60H450V${70+c*260}Q420 ${100+c*270} 390 ${70+c*260}T320 ${75+c*260}T250 ${70+c*260}T190 ${80+c*260}Z`,mix(k[0],k[1],d))+`</g>`+L("M262 130Q238 170 246 220","#C48A5A",7,'opacity=".6"');
+  if(d>0&&d<.85)for(let i=0;i<9;i++){const x=150+i*43,h=50+34*Math.sin(d*40+i*2);s+=P(`M${x} 340q-22 -30 0 -${h}q22 ${h-30} 0 ${h}Z`,i%2?"#F0C24B":"#E0632F")}
+  return s+E(320,82,60,8,"#3A2418")},
+ sambe(T){const a=cl(T),b=cl(T-1),c=cl(T-2),d=cl(T-3);let s=R(0,0,640,360,"#DFE9E7")+R(0,310,640,50,"#A9BDB8");
+  if(T<1){for(let i=0;i<9;i++){const q=(i-4)*a*24;s+=L(`M320 40Q${320+q} 150 ${320+q*1.7} 310`,i%2?"#B9A25B":"#98863F",11-a*6)}return s+E(320,54,52,24,"#E0AC84")+E(320+a*30,76,40,18,"#CF9970")}
+  if(T<2){let p="M60 200";for(let x=60;x<=60+430*b;x+=8)p+=`L${x} ${200+Math.sin(x/28)*5}`;s+=L(p,"#A8934B",6);for(let x=130;x<60+430*b;x+=90)s+=C(x,200+Math.sin(x/28)*5,6,"#7F6C2E");s+=E(540,240,64,34,"#8A6238");for(let i=0;i<b*12;i++)s+=E(540,232-i*3,48-i*1.6,14,"none",'stroke="#C6B26A" stroke-width="4"');return s+E(76+430*b,212,32,15,"#E0AC84")}
+  if(T<3){const h=30+150*c;s+=R(120,30,400,18,"#7B5530")+R(120,296,400,18,"#7B5530")+R(120,30,16,284,"#8A6238")+R(504,30,16,284,"#8A6238");for(let i=0;i<34;i++)s+=L(`M${152+i*10.2} 48V296`,"#C6B26A",2.6);s+=R(148,296-h,344,h,"#D4C48C");for(let y=296-h;y<294;y+=7)s+=L(`M150 ${y}H490`,"#B5A25E",1.5);const x=150+280*Math.abs(Math.sin(c*Math.PI*5));return s+P(`M${x} ${286-h}q32 -18 64 0q-32 18 -64 0Z`,"#5B3B20")}
+  s+=L("M40 70Q320 100 600 70","#54636B",4);const f=mix("#CDBB7E","#F6F1DE",d);for(let i=0;i<3;i++){const x=90+i*165,w=Math.sin(d*12+i)*12;s+=P(`M${x} 84H${x+130}Q${x+130+w} 180 ${x+130+w*.5} 284H${x+w*.5}Q${x+w} 180 ${x} 84Z`,f);for(let j=1;j<6;j++)s+=L(`M${x+w*.6} ${84+j*32}h130`,mix("#B5A25E","#DFD8BC",d),1.4)}return s+C(580,40,24,"#F0C24B")},
+ gam(T,k){const J=!!k;const a=cl(T),b=cl(T-1),c=cl(T-2),d=cl(T-3);let s=R(0,0,640,360,"#D5E7EE")+R(0,300,640,60,"#5F6B6B");for(let i=0;i<14;i++)s+=E(i*50,304,34,17,i%2?"#4A5454":"#6F7B7B");
+  if(T<1){const u=Math.abs(Math.sin(a*Math.PI*4));s+=P("M200 190H440L410 306H230Z","#4E5757")+E(320,190,120,24,"#6A7575")+E(320,194,100,17,J?mix("#7FA04A","#2C5E7A",a):mix("#7FA04A","#C99A4C",a));if(a<.8)for(let i=0;i<5;i++)s+=C(256+i*32,184+i%2*8,17*(1-a*.8),"#83A84C");return s+R(306,40+u*90,28,120,"#8A6238",'rx="10"')}
+  if(T<2){const y=Math.sin(b*Math.PI*5)*22;s+=P(`M210 ${90+y}Q320 ${60+y} 430 ${90+y}L400 240H240Z`,mix("#FBF8EE",J?"#8DBB9B":"#EBD3A4",b));for(let i=0;i<4;i++)s+=L(`M${250+i*46} ${96+y}q-8 50 6 110`,"#DCC793",2);return s+P("M170 200H470L440 312H200Z","#6B4926")+E(320,202,150,20,J?"#2C5E7A":"#C99A4C")+E(238,104+y,24,15,"#E0AC84")+E(402,104+y,24,15,"#E0AC84")}
+  s+=L("M20 70Q320 96 620 70","#54636B",4)+C(566,46,28,"#F0C24B");const f=J?mix(mix("#8DBB9B","#4C86BE",c),"#173A72",d):mix(mix("#F0DDB4","#D29A5E",c),"#7E3F20",d);for(let i=0;i<3;i++){const x=70+i*170,w=Math.sin((c+d)*13+i)*14,k=cl(c*4-i);if(k)s+=P(`M${x} 80H${x+140}Q${x+140+w} 160 ${x+140+w*.4} ${80+190*k}H${x+w*.4}Q${x+w} 160 ${x} 80Z`,f)}
+  if(d>0&&d<.6)for(let i=0;i<14;i++)s+=E(80+i*36,120+(d*600+i*47)%150,3,7,"#4FA3C4");return s},
+ heukja(T){return FILM.onggi(T,["#4A4038","#1C1E24"])}, sabal(T){return FILM.onggi(T,["#D8CCB2","#C9BB9C"])}, jjok(T){return FILM.gam(T,1)},
+ najeon(T){const a=cl(T),b=cl(T-1),c=cl(T-2),d=cl(T-3),pc=["#8FE0D0","#F2B5D4","#A9C8F5","#D7F2A8"];let s=R(0,0,640,360,"#DDE3EC")+R(0,310,640,50,"#A7B1C2");
+  if(T>=1&&T<2){s+=R(90,250,460,14,"#7B5530")+E(210,190,110,56,"#C9BFD8")+E(210,190,92,44,"#BFE6E0")+E(228,184,60,26,"#F2CFE0");for(let i=0;i<b*13;i++)s+=R(350,120+i*9,170,4,pc[i%4]);const x=350+170*Math.abs(Math.sin(b*24));return s+L(`M${x} ${118+b*117}l40 -70`,"#54636B",6)+R(x+34,24+b*117,20,34,"#8A6238")}
+  const w=T<1?mix("#B98A5C","#1A1416",a):"#1A1416";s+=R(150,60,340,240,w,'rx="8"');
+  if(T<1){const x=180+280*(.5+.5*Math.sin(a*22));return s+P(`M${x} 170l60 -90 16 10 -52 90Z`,"#33404A")+R(x-10,166,34,16,"#1A1416")}
+  const n=T<3?c*96:96;for(let i=0;i<n;i++){const q=i%12*Math.PI/6,g=Math.floor(i/12)+1,x=320+Math.cos(q+g*.26)*g*13.5*1.25,y=180+Math.sin(q+g*.26)*g*13.5*.98;const v=d>0?(Math.sin(d*18+i)+1)/2:.35;s+=R(x-7,y-3,14,6,mix(pc[i%4],"#FFFFFF",v*.6),`transform="rotate(${q*57.3+g*15+45} ${x} ${y})"`)}
+  if(T<3)return s+L("M"+(330+Math.cos(c*50)*c*120)+" "+(180+Math.sin(c*50)*c*90)+"l70 -80","#8D9196",5);const x=170+300*(.5+.5*Math.sin(d*14));return d<.8?s+R(x-34,200,68,26,"#6E7B84",'rx="6" opacity=".9"'):s},
+ chaesang(T){const a=cl(T),b=cl(T-1),c=cl(T-2),d=cl(T-3),K=["#D8BE78","#B8274C","#1D4E8F","#E2B23A"];let s=R(0,0,640,360,"#E2EBDD")+R(0,310,640,50,"#AEBF9F");
+  if(T<1){s+=R(80,226,480,40,"#7FA657",'rx="18"')+[200,330,460].map(x=>R(x,224,8,44,"#5F8640")).join("");for(let i=0;i<6;i++)s+=L(`M560 ${222-i*4}Q${560-420*a} ${214-i*26*a} ${560-440*a} ${150-i*16*a}`,"#D8BE78",5);return s+R(548-440*a,196,54,10,"#8D9196")+R(596-440*a,192,40,18,"#6B4926")}
+  if(T<2){for(let v=0;v<3;v++)s+=E(150+v*170,276,66,20,K[v+1])+P(`M${84+v*170} 276h132l-14 40h-104Z`,"#6B4926");for(let i=0;i<15;i++){const v=Math.floor(i/5),x=112+v*170+i%5*19;s+=R(x,70,9,206,"#D8BE78")+R(x,70+206*(1-b),9,206*b,K[v+1])}return s}
+  const N=12,z=20,n=T<3?Math.floor(c*N):N,k=1-d*.45,X=i=>320+(i-N/2)*z,Y=i=>60+i*z*k+d*20;
+  if(d>0)s+=P(`M${X(0)} ${Y(N)}H${X(N)}V${Y(N)+110*d}H${X(0)}Z`,"#C49C4C")+[...Array(Math.floor(5*d))].map((_,i)=>[...Array(N)].map((_,j)=>R(X(j),Y(N)+4+i*21,z-1,19,K[(i+j)%2?1+j%3:0])).join("")).join("");
+  for(let j=0;j<N;j++)s+=R(X(j),Y(0)-(1-d)*24,z-2,z*N*k+(1-d)*48,K[0]);
+  for(let i=0;i<n;i++)for(let j=0;j<N;j++)if((i+j)%4<2)s+=R(X(j)-1,Y(i),z,z*k-1,K[1+(Math.abs(i-5.5)+Math.abs(j-5.5)|0)%3]);
+  if(d>.5)s+=`<rect x="${X(0)-5}" y="${Y(0)-5}" width="${z*N+10}" height="${z*N*k+10}" fill="none" stroke="#1D3F6E" stroke-width="9"/>`;return s}
+};
+const still=id=>{const f=MAKERS[id].film;return svg(640,360,FILM[f](({daegwallyeong:2.9,sambe:2.9,gam:3.9,jjok:3.9,chaesang:3.99,najeon:3.9})[f]||3.98))};
+const GART={
+ soban:s=>E(150,92,92,16,"#6E2B1C")+E(150,87,92,16,"#9A4630")+[88,130,170,212].map(x=>P(`M${x-6} 98h12q8 30 -3 52h8v8h-22v-8h6q-9 -24 -1 -52Z`,"#6E2B1C")).join(""),
+ coaster:s=>[0,1,2].map(i=>E(120+i*32,140-i*22,56,20,"#7D5530")+E(120+i*32,134-i*22,56,20,"#C1935C")+E(120+i*32,134-i*22,34,11,"none",'stroke="#8F6638" stroke-width="2"')+E(120+i*32,134-i*22,15,5,"none",'stroke="#8F6638" stroke-width="2"')).join(""),
+ egg:s=>[0,1,2,3,4].map(i=>E(82+i*34,104,18,24,"#FBF3E4")).join("")+[...Array(6)].map((_,i)=>L(`M40 ${108+i*6}Q150 ${134+i*7} 260 ${108+i*6}`,i%2?"#BF9A42":"#DDBE68",7)).join("")+[62,98,134,170,206,240].map(x=>L(`M${x} 74V150`,"#A9853A",5)).join(""),
+ basket:s=>L("M86 100Q150 -20 214 100","#A9853A",9)+[...Array(7)].map((_,r)=>[...Array(13)].map((_,k)=>E(150+(k-6)*(13-r*.8),102+r*11,7.5,6,(k+r)%2?"#DDBE68":"#BF9A42")).join("")).join(""),
+ jar:s=>P("M118 74h64q44 40 28 74q-12 24 -30 26h-60q-18 -2 -30 -26q-16 -34 28 -74Z","#5A3420")+E(150,70,42,10,"#3A2116")+E(150,63,44,11,"#7A4A2C")+C(150,53,8,"#5A3420")+L("M106 112q-6 22 6 40","#B27A4E",5),
+ bigjar:s=>P("M110 34h80q64 50 46 104q-14 38 -40 44h-92q-26 -6 -40 -44q-18 -54 46 -104Z","#4A2A1A")+E(150,34,48,9,"#2C1810")+L("M84 90q-10 34 8 66","#A46C42",6)+L("M88 112q62 18 124 0","#6E4329",4),
+ cloth:s=>R(74,52,110,96,"#D4C48C")+R(112,72,110,86,"#E6DAB0")+[...Array(9)].map((_,i)=>L(`M114 ${80+i*9}h106`,"#C6B67C",1.3)).join("")+[...Array(11)].map((_,i)=>L(`M${120+i*10} 74v82`,"#C6B67C",1.3)).join("")+L("M116 76h102M116 154h102","#1D3F6E",3),
+ roll:s=>P("M60 92h170v52H60Z","#DCCB92")+E(230,118,18,26,"#C4B173")+E(230,118,8,12,"#E9DDB4")+E(60,118,18,26,"#DCCB92")+P("M60 144q40 30 120 22l60 -4v-18Z","#EADFB8")+[...Array(8)].map((_,i)=>L(`M${70+i*20} 93v50`,"#C4B173",1.3)).join(""),
+ bag:s=>L("M112 74Q112 22 150 22T188 74","#5E2F18",8)+P("M84 70h132l12 92H72Z","#A65F33")+P("M84 70h132l3 24H81Z","#8A4B26")+L("M86 98h128","#F0DDB4",2,'stroke-dasharray="6 6"')+C(150,96,6,"#F0DDB4"),
+ mark:s=>[0,1,2].map(i=>`<g transform="rotate(${-16+i*16} 150 170)">`+R(134,36,32,122,["#C98A55","#A65F33","#7E3F20"][i])+C(150,48,4,"#EDF2F0")+L("M150 46q-10 -16 2 -28","#1D3F6E",3)+`</g>`).join(""),
+ bowl:c=>P("M70 78H230Q224 140 176 154L172 166H128L124 154Q76 140 70 78Z",c)+E(150,78,80,17,mix(c,"#ffffff",.18))+E(150,81,68,12,mix(c,"#000000",.3))+L("M88 104q10 28 30 40",mix(c,"#ffffff",.4),5),
+ vase:c=>P("M136 30h28v34q46 22 46 62q0 36 -34 42h-52q-34 -6 -34 -42q0 -40 46 -62Z",c)+E(150,30,18,5,mix(c,"#000000",.4))+L("M106 120q-2 -24 20 -38",mix(c,"#ffffff",.4),6),
+ plate:c=>E(150,112,104,42,"#C7CFC9")+E(150,106,104,42,c)+E(150,107,72,27,mix(c,"#9FB4B4",.22))+E(150,109,66,23,c),
+ pot:()=>P("M72 84H228Q230 150 190 160H110Q70 150 72 84Z","#3A2720")+R(52,88,30,14,"#3A2720",'rx="7"')+R(218,88,30,14,"#3A2720",'rx="7"')+E(150,82,82,16,"#5A3E32")+P("M80 78Q150 30 220 78Z","#4A3228")+C(150,46,9,"#3A2720"),
+ cups:()=>[96,194].map(x=>P(`M${x-34} 82h68q2 56 -20 70h-28q-22 -14 -20 -70Z`,"#8A5636")+E(x,82,34,9,"#A8704A")+E(x,84,27,6,"#9DB35E")).join(""),
+ scarf:c=>P("M60 60Q150 30 240 60L226 92Q150 66 74 92Z",c)+P("M96 78L82 164h48l10 -84Z",mix(c,"#ffffff",.14))+P("M160 80l18 82h44L196 78Z",mix(c,"#000000",.12))+L("M84 156h46M176 154h44","#fff",2),
+ cloth3:()=>["#9CC3E4","#4C86BE","#173A72"].map((c,i)=>R(62+i*46,46+i*12,88,96,c)+L(`M${68+i*46} ${54+i*12}h76`,"#fff",1.6,'stroke-dasharray="5 4"')).join(""),
+ najeonbox:()=>P("M60 78L150 48 240 78 150 110Z","#2A2023")+P("M60 78L150 110V166L60 132Z","#1A1416")+P("M240 78L150 110V166L240 132Z","#120E10")+[...Array(24)].map((_,i)=>{const q=i*Math.PI/6,g=i<12?14:28;return E(150+Math.cos(q)*g*1.6,79+Math.sin(q)*g*.62,5,2.6,["#8FE0D0","#F2B5D4","#A9C8F5","#D7F2A8"][i%4])}).join("")+L("M68 92L142 118M68 122L142 150M232 92L158 118M232 122L158 150","#8FE0D0",3,'stroke-dasharray="7 6"'),
+ mirror:()=>E(150,78,56,56,"#1A1416")+R(140,128,20,46,"#1A1416",'rx="9"')+[...Array(8)].map((_,i)=>`<ellipse cx="150" cy="50" rx="9" ry="19" fill="${["#8FE0D0","#F2B5D4","#A9C8F5","#D7F2A8"][i%4]}" transform="rotate(${i*45} 150 78)"/>`).join("")+C(150,78,9,"#F6F1DE"),
+ weave:()=>[0,1].map(q=>[...Array(8)].map((_,i)=>[...Array(8)].map((_,j)=>R(56+q*72+j*12,44+q*26+i*10,11,9,(i+j)%4<2?["#B8274C","#1D4E8F","#E2B23A"][(i+q)%3]:"#D8BE78")).join("")).join("")).join(""),
+ bamboo:()=>[[64,92,172,70],[92,58,116,36],[116,34,68,26]].map(([x,y,w,h],q)=>{let o=R(x,y,w,h,"#D8BE78");for(let i=0;i<h/9-1;i++)for(let j=0;j<w/10-1;j++)if((i+j)%3)o+=R(x+j*10,y+i*9,9,8,["#B8274C","#1D4E8F","#E2B23A"][(i+j*2+q)%3]);return o+`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#1D3F6E" stroke-width="5"/>`}).join("")};
+const GB={inje:"#CFDDE6",cheorwon:"#D9E3D3",taean:"#CFE0E6",daegwallyeong:"#C9D8E4",donghae:"#CBE3DF",jeju:"#CFE3EA",tongyeong:"#D6DBEA",hwasun:"#DCE8D2",ulsan:"#EADFC2",sinan:"#D3E3F0",hapcheon:"#D5E3DC",boseong:"#D8E6CE"};
+const goodArt=g=>svg(300,190,R(0,0,300,190,GB[g.p])+R(0,146,300,44,"#fff",'opacity=".45"')+GART[g.art](g.col));
+const robe=(c,b)=>svg(240,240,R(0,0,240,240,b)+P("M86 96h68l46 128H40Z",c[1])+[0,1,2,3,4].map(i=>L(`M${96+i*12} 100L${66+i*27} 222`,"rgba(255,255,255,.28)",2)).join("")+P("M88 34h64l58 50 -14 28 -40 -20v14H84V92l-40 20 -14 -28Z",c[0],'stroke="#1E2A33" stroke-opacity=".18"')+P("M104 34l16 30 16 -30 8 0 -20 42 -28 -42Z","#fff")+L("M120 66q-4 44 -16 92M120 66q8 40 2 80",c[2],6)+P("M24 84l14 28 9 -4 -15 -30ZM216 84l-14 28 -9 -4 15 -30Z",c[2]));
+
+/* ═══════════ 6. 화면 ═══════════ */
+function nextSat(){let s=add(today(),1);while(D(s).getDay()!==6)s=add(s,1);return s}
+const S={region:"all",date:nextSat(),n:2,kinds:["craft","view"],budget:100000,searched:false,open:null,spot:"inje",cal:null,time:null,gq:{},gship:{},gok:{},hsz:{},hopt:{},hst:{},csz:{},cok:false,ask:null,gf:"",hf:"inje"};
+const stepper=(id,v,min,max,unit,act)=>`<div class="step" role="group"><button type="button" id="${id}-m" data-act="${act}" data-d="-1" aria-label="${unit} 줄이기" ${v<=min?"disabled":""}>−</button><b aria-live="polite">${v}${unit}</b><button type="button" id="${id}-p" data-act="${act}" data-d="1" aria-label="${unit} 늘리기" ${v>=max?"disabled":""}>+</button></div>`;
+const dateIn=id=>`<input type="date" id="${id}" data-in="date" value="${S.date}" min="${today()}" max="${maxDay()}">`;
+const photo=id=>PHOTO[id]?`<img src="${PHOTO[id]}" alt="${PLACES[id].name}, 직접 넣은 사진">`:SCENE[id]();
+const town=id=>PLACES[id].town||PLACES[id].region;
+const badge=id=>{const x=REAL[id];if(!x)return `<span class="tag wait">실제 장인 찾는 중</span>`;const q=x.qual;return q&&q.level&&q.item&&q.source&&q.checkedOn?`<span class="tag okt">${q.item} ${q.level}</span>`:`<span class="tag">${x.kind==='장인'?'무형유산 자격 확인 전':'실제 '+x.kind}</span>`};
+const srcs=x=>x.src.map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`).join(", ");
+
+const VIEW={
+course(){
+  return `<div class="wrap"><div class="hero"><div class="hd"><h1>모르고 지나친 우리 유산,<br>하루 길로 이어 드립니다</h1><p class="lead">장인의 손일과 외국 같은 절경을 묶어 하루 코스를 짜 줍니다.</p></div>
+  <form class="finder" id="finder"><div class="row2"><div><label for="region">지역</label><select id="region" data-in="region"><option value="all">어디든</option>${IDS.map(i=>`<option value="${i}" ${S.region===i?"selected":""}>${PLACES[i].region}</option>`).join("")}</select></div><div><label for="date">날짜</label>${dateIn("date")}</div></div>
+  <div><span class="lab">인원</span>${stepper("n",S.n,1,8,"명","n")}</div>
+  <fieldset><legend>관심사</legend><div class="chips">${Object.keys(KN).map(k=>`<label class="chip"><input type="checkbox" id="k-${k}" data-in="kind" value="${k}" ${S.kinds.includes(k)?"checked":""}><span>${KN[k]}</span></label>`).join("")}</div></fieldset>
+  <div><div class="budget"><label for="budget">1인 예산</label><output id="bo" for="budget">${won(S.budget)}</output></div><input type="range" id="budget" data-in="budget" min="10000" max="300000" step="5000" value="${S.budget}"></div>
+  <button class="btn" id="find">하루 코스 찾기</button></form>
+  <div class="bojagi" role="group" aria-label="절경으로 지역 고르기">${IDS.map((i,x)=>`<button type="button" class="patch p${x}" id="pt-${i}" data-act="patch" data-id="${i}" aria-pressed="${S.region===i}">${photo(i)}<span>${PLACES[i].region}</span></button>`).join("")}</div></div>
+  <section class="sec" id="result" aria-live="polite">${S.searched?results():""}</section></div>`},
+maker(id){ if(PLACES[id])return makerOne(id);
+  return `<div class="wrap"><h1 class="page-h">장인과 체험</h1><p class="lead">실제로 활동하는 장인과 체험장을 공개된 자료에서 찾아 소개합니다. 이음지기와 제휴한 곳은 아직 없습니다.</p>
+  <div class="makers">${IDS.map(i=>`<a class="maker" href="#/maker/${i}"><div class="im">${still(i)}</div><div><h2>${REAL[i]?REAL[i].who:town(i)+' '+MAKERS[i].craft}</h2><p>${i==="taean"?"":town(i)+" "}${MAKERS[i].craft}. ${MAKERS[i].line}</p>${badge(i)}</div></a>`).join("")}</div>
+  <section class="sec"><h2>무형유산 자격, 이렇게 읽으세요</h2><dl class="facts"><div><dt>보유자</dt><dd>기술이나 예능을 가장 높은 수준으로 익혀, 국가나 시·도가 전승의 중심으로 인정한 사람입니다.</dd></div><div><dt>전승교육사</dt><dd>보유자의 전수교육을 돕도록 인정받은 사람입니다.</dd></div><div><dt>이수자</dt><dd>전수교육을 마치고 심사를 거쳐 이수증을 받은 사람입니다.</dd></div></dl><p class="lead">초록 표시는 종목, 단계, 확인한 곳, 확인한 날이 모두 있을 때만 붙입니다. 지금은 보도와 백과사전으로 확인한 단계이며, 정식 공개 전에는 국가유산청이나 시·도 기록과 다시 맞춰야 합니다.</p></section></div>`},
+goods(){return `<div class="wrap"><h1 class="page-h">공예품</h1><p class="lead">공예품마다 쓰임과 만드는 방식을 적었습니다. 상품, 가격, 재고는 주문 화면을 보여 주기 위한 예시입니다.</p><div style="max-width:260px;margin-top:18px"><label for="gf">공예 고르기</label><select id="gf" data-in="gf"><option value="">모두 보기</option>${IDS.map(i=>`<option value="${i}" ${S.gf===i?"selected":""}>${town(i)} ${MAKERS[i].craft}</option>`).join("")}</select></div><div class="goods">${GOODS.filter(g=>!S.gf||g.p===S.gf).map(good).join("")}</div></div>`},
+hanbok(){return `<div class="wrap"><h1 class="page-h">한복 대여</h1><p class="lead">입을 날짜를 고르면 사이즈별 남은 수량이 나옵니다.</p><div style="max-width:260px;margin-top:18px"><label for="hdate">입을 날짜</label>${dateIn("hdate")}</div><div style="max-width:260px;margin-top:14px"><label for="hf">지역</label><select id="hf" data-in="hf">${IDS.map(i=>`<option value="${i}" ${S.hf===i?"selected":""}>${town(i)}</option>`).join("")}</select></div>${rent(S.hf)}</div>`},
+view(id){ if(PLACES[id])S.spot=id; const p=PLACES[S.spot],o=sceneStatus(S.spot,S.date);
+  return `<div class="wrap"><h1 class="page-h">외국 같은 우리 절경</h1><p class="lead">지도에서 고르세요. 출입 정보는 ${CHECKED}에 확인했고, 당일 사정으로 바뀔 수 있습니다.</p><div class="mapgrid"><div class="map">${map()}</div>
+  <section id="spot"><figure><div class="photo">${photo(S.spot)}</div><figcaption class="capt"><span>${PHOTO[S.spot]?"직접 넣은 사진":"그림으로 표현한 모습"}</span><span>${PHOTO[S.spot]?`<button type="button" class="up" style="border:0;background:none;padding:0 12px 0 0" id="unphoto" data-act="unphoto">사진 빼기</button>`:""}<label class="up">내 사진 넣기<input type="file" id="phin" data-in="photo" accept="image/*"></label></span></figcaption></figure>
+  <h2 class="h2">${p.name}</h2><p class="lead" style="margin-top:2px">${p.region}, ${p.feel} 느낌</p>
+  <div style="max-width:260px;margin-top:14px"><label for="vdate">가려는 날짜</label>${dateIn("vdate")}</div>
+  <div class="note ${o.open?(p.warn?"":"ok"):"red"}">${o.open?`<b>${say(S.date)}은 갈 수 있는 날입니다.</b> ${p.warn||`${hm(o.last)}까지 입장하세요.`}`:`<b>${say(S.date)}은 들어갈 수 없습니다.</b> 이유: ${o.why}`}</div>
+  <dl class="facts"><div><dt>추천 계절</dt><dd>${p.season}</dd></div><div><dt>걷는 난이도</dt><dd><b>${p.level}</b><br>${p.walk}</dd></div><div><dt>가는 길</dt><dd>${p.go}<br>${p.addr}</dd></div><div><dt>운영 시간</dt><dd>${p.hours}</dd></div><div><dt>요금</dt><dd>${p.feeText}</dd></div><div><dt>출입 통제</dt><dd><ul>${p.block.map(b=>`<li>${b}</li>`).join("")}</ul></dd></div></dl>
+  <div class="links">${p.tel?`<a href="tel:${p.tel}">${p.telName} ${p.tel}</a>`:""}${p.site?`<a href="${p.site}" target="_blank" rel="noopener">${p.siteName||"철원군 관광 안내"}</a>`:""}<a href="https://map.kakao.com/?q=${encodeURIComponent(p.addr)}" target="_blank" rel="noopener">카카오맵에서 길 찾기</a><a href="https://search.naver.com/search.naver?where=image&query=${encodeURIComponent(p.region+" "+p.name)}" target="_blank" rel="noopener">실제 사진 검색하기</a></div>
+  <div class="btns" style="margin-top:10px"><button type="button" class="btn" id="usespot" data-act="usespot">이곳을 넣어 코스 짜기</button>${Object.values(PHOTO).some(Boolean)?`<button type="button" class="btn ghost" id="exportf" data-act="exportFile">사진 넣은 파일로 저장</button>`:""}</div></section></div></div>`},
+my(){ const on=DB.bk.filter(b=>!b.off).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),off=DB.bk.filter(b=>b.off).slice(-8).reverse();
+  return `<div class="wrap"><h1 class="page-h">내 예약</h1><p class="lead">${saveOK?"예약 내용은 지금 쓰는 브라우저에만 저장됩니다. 다른 기기에서는 보이지 않습니다.":"이 브라우저는 저장을 막아 두었습니다. 창을 닫으면 예약 내용이 사라집니다."}</p>
+  ${on.length?`<div style="max-width:760px">${on.map(bk).join("")}</div>`:`<div class="empty"><h3>아직 예약이 없습니다</h3><p>코스를 찾으면 체험과 한복을 한 번에 예약할 수 있습니다.</p><div class="btns"><a class="btn" href="#/course">하루 코스 찾기</a></div></div>`}
+  ${off.length?`<section class="sec" style="max-width:760px"><h2>취소한 내역</h2>${off.map(bk).join("")}</section>`:""}</div>`}
+};
+
+function results(){
+  if(!S.kinds.length)return `<div class="empty"><h3>관심사를 하나 이상 골라 주세요</h3><p>고른 관심사로만 코스를 짭니다.</p></div>`;
+  if(!S.date||S.date<today()||S.date>maxDay())return `<div class="empty"><h3>날짜를 다시 골라 주세요</h3><p>${say(today())}부터 ${say(maxDay())}까지 고를 수 있습니다.</p></div>`;
+  const q={region:S.region,date:S.date,n:S.n,kinds:S.kinds,budget:S.budget},r=S.res=recommend(q);
+  if(!r.out.length){
+    if(r.min!==null){const b=Math.ceil(r.min/5000)*5000;return `<div class="empty"><h3>1인 ${won(S.budget)}으로는 맞는 코스가 없습니다</h3><p>같은 조건에서 가장 저렴한 코스는 1인 ${won(r.min)}입니다. 점심값 ${won(LUNCH)}이 들어갈 수 있습니다.</p><div class="btns"><button type="button" class="btn" id="fixb" data-act="fixb" data-v="${b}">예산을 ${won(b)}으로 올리기</button></div></div>`}
+    let nx=null;for(let i=1;i<=60&&!nx;i++){const s=add(S.date,i);if(s>maxDay())break;if(recommend({...q,date:s}).out.length)nx=s}
+    const ids=S.region==="all"?IDS:[S.region];
+    return `<div class="empty"><h3>${say(S.date)}에는 맞는 코스가 없습니다</h3><ul>${ids.map(i=>`<li>${PLACES[i].region}: ${[...new Set(S.kinds.map(k=>plan(i,[k],false,S.date,S.n)).filter(x=>x.fail).map(x=>KN[x.k]+" "+x.why))].join(", ")}</li>`).join("")}</ul><div class="btns">${nx?`<button type="button" class="btn" id="fixd" data-act="fixd" data-v="${nx}">${say(nx)}로 바꾸기</button>`:""}${S.region!=="all"?`<button type="button" class="btn ghost" id="fixr" data-act="fixr">다른 지역도 보기</button>`:""}</div></div>`}
+  return `<h2 tabindex="-1" id="rh">${say(S.date)}, ${S.n}명이 떠나는 코스 ${r.out.length}개</h2>${r.out.map(course).join("")}`;
+}
+function name(c){const p=PLACES[c.id],m=MAKERS[c.id],h=c.kinds;const o=[];if(h.includes("craft"))o.push(m.craft);else if(h.includes("goods"))o.push(m.craft+" 공방");if(h.includes("view"))o.push(p.name);if(h.includes("hanbok"))o.push("한복");if(c.late&&o.length>1&&(h.includes("craft")||h.includes("goods")))o.push(o.shift());return `${c.kinds.includes("view")||!p.town?p.region:p.town} ${o.join(", ")}`}
+function course(c,i){
+  const p=PLACES[c.id],main=c.st.filter(x=>x.k!=="lunch"&&x.k!=="move"&&!x.title.includes("반납")),op=S.open===c.key,bookable=c.book.craft||c.book.hanbok||c.book.goods;
+  const art=x=>x.k==="view"?photo(c.id):x.k==="craft"?still(c.id):x.k==="goods"?goodArt(GOODS.find(g=>g.id===c.book.goods)):robe(HANBOK[c.id].c,GB[c.id]);
+  return `<article class="course"><div class="strip" aria-hidden="true">${main.map(x=>`<div style="flex:${Math.max(50,x.b-x.a)}">${art(x)}</div>`).join("")}</div><div class="c-body"><div class="c-head"><h3>${name(c)}</h3><div class="price">1인 ${won(c.cost)} <small>${c.n>1?`${c.n}명 ${won(c.cost*c.n)}`:""}</small></div><p class="sub">${hm(c.st[0].a)}부터 ${hm(c.st[c.st.length-1].b)}까지. ${!c.kinds.includes("view")?"":c.good?"이 계절에 추천하는 절경입니다.":`절경 추천 계절은 ${p.season}입니다.`}</p></div>
+  <ol class="thread">${c.st.map(x=>`<li style="--k:${KC[x.k]}"><time>${hm(x.a)}</time><div><b>${x.title}</b><p>${x.sub}${x.c?`, ${won(x.c)}`:""}</p></div></li>`).join("")}</ol>
+  ${c.miss.length?`<div class="note"><b>이 코스에 빠진 관심사</b><ul>${c.miss.map(m=>`<li>${m}</li>`).join("")}</ul></div>`:""}
+  ${c.kinds.includes("view")?`<div class="note"><b>출발 전 확인</b> ${p.warn||"날씨에 따라 당일 통제될 수 있습니다."} ${p.tel?`<a href="tel:${p.tel}">${p.tel}</a>`:`<a href="${p.site}" target="_blank" rel="noopener">${p.siteName||"철원군 관광 안내"}</a>`}</div>`:""}${(c.kinds.includes("craft")||c.kinds.includes("goods"))&&REAL[c.id]?`<div class="note ok"><b>실제로 찾아갈 곳</b> ${REAL[c.id].who}. ${REAL[c.id].where}${REAL[c.id].tel?`. <a href="tel:${REAL[c.id].tel}">${REAL[c.id].telName} ${REAL[c.id].tel}</a>`:""}</div>`:""}
+  <p style="font-size:15px;color:var(--soft);margin-top:14px">어른 요금 기준이며 교통비와 주차비는 들어 있지 않습니다. 이동 시간은 어림값입니다.</p>
+  ${op?prep(c):`<div class="btns" style="margin-top:16px">${bookable?`<button type="button" class="btn" id="o-${c.key}" data-act="open" data-k="${c.key}">이 코스 예약하기</button>`:""}${c.kinds.includes("view")?`<a class="btn ghost" href="#/view/${c.id}">절경 자세히 보기</a>`:""}${c.kinds.includes("craft")?`<a class="btn ghost" href="#/maker/${c.id}">장인 이야기 보기</a>`:""}</div>`}</div></article>`}
+const need=(sz)=>Object.values(sz).reduce((a,b)=>a+b,0);
+function prep(c){ const g=c.book.goods&&GOODS.find(x=>x.id===c.book.goods),bad=c.book.hanbok&&need(S.csz)!==c.n||g&&g.stock===null&&!S.cok;
+  return `<div class="prep"><h4 class="h2">예약할 내용</h4><ul>${c.book.craft?`<li>${MAKERS[c.id].cls} ${c.book.craft.time}, ${c.n}명</li>`:""}${c.book.hanbok?`<li>한복 ${RENT[c.book.hanbok.opt][0]}, ${hm(c.book.hanbok.start)}부터, ${c.n}벌</li>`:""}${g?`<li>${g.n} ${c.n}점, 공방에서 받기</li>`:""}</ul>
+  ${c.book.hanbok?`<div><span class="lab">한복 사이즈 ${need(S.csz)}/${c.n}벌 고름</span>${sizeList(c.id,S.csz,"csz",c.n)}</div>`:""}${g&&g.stock===null?`<label class="check"><input type="checkbox" id="cok" data-in="cok" ${S.cok?"checked":""}><span>주문 제작품은 제작을 시작하면 취소와 환불이 제한된다는 점을 확인했습니다.</span></label>`:""}
+  <div class="btns"><button type="button" class="btn" id="cbook" data-act="cbook" data-k="${c.key}" ${bad?"disabled":""}>${bad&&c.book.hanbok&&need(S.csz)!==c.n?`사이즈를 ${c.n}벌 골라 주세요`:"모두 예약하기"}</button><button type="button" class="btn ghost" id="cclose" data-act="open" data-k="">닫기</button></div></div>`}
+function sizeList(id,sel,act,max){return `<ul class="sizes">${SIZES.map(([z,t,d])=>{const l=Math.max(0,sizeLeft(id,S.date,z)),v=sel[z]||0,room=max===null?l:Math.min(l,v+max-need(sel));return `<li><span><b>${t}</b> ${l}벌 남음<small>${d}</small></span>${stepper(act+id+z,v,0,room,"벌",act+'" data-id="'+id+'" data-z="'+z)}</li>`}).join("")}</ul>`}
+
+function makerOne(id){
+  const m=MAKERS[id],p=PLACES[id]; if(!S.cal)S.cal=S.date.slice(0,7);
+  const[y,mo]=S.cal.split("-").map(Number),first=new Date(y,mo-1,1).getDay(),days=new Date(y,mo,0).getDate();let g="";
+  for(const w of DAY)g+=`<i>${w}</i>`;for(let i=0;i<first;i++)g+="<span></span>";
+  for(let d=1;d<=days;d++){const s=S.cal+"-"+String(d).padStart(2,"0"),a=SESSIONS.map(x=>seats(id,s,x[0])),past=s<today()||s>maxDay(),off=a.every(x=>x<0),n=a.reduce((q,x)=>q+Math.max(0,x),0);
+    g+=`<button type="button" id="d-${s}" data-act="day" data-v="${s}" ${off||!n?"disabled":""} aria-pressed="${s===S.date}" aria-label="${say(s)} ${past?"예약 불가":off?"휴무":n?n+"자리":"마감"}">${d}<small>${past?"":off?"휴무":n?n+"석":"마감"}</small></button>`}
+  const x=REAL[id],q=x&&x.qual, left=S.time?seats(id,S.date,S.time):0, ok=S.time&&left>=S.n;
+  return `<div class="wrap"><p><a href="#/maker">장인 목록으로</a></p><h1 class="page-h">${m.line}</h1><p class="lead">${town(id)} ${m.craft}${p.town?`. ${p.name} 코스와 이어집니다`:""}</p>
+  <div class="two" style="margin-top:24px"><div class="stack">${x?`<section><h2 class="h2">${x.who}</h2><p style="margin-top:6px">${badge(id)}</p>${x.story.map(t=>`<p style="margin-top:10px;max-width:60ch">${t}</p>`).join("")}
+  <dl class="facts"><div><dt>있는 곳</dt><dd>${x.where}</dd></div>${x.visit?`<div><dt>방문과 체험</dt><dd>${x.visit}</dd></div>`:""}${q?`<div><dt>자격</dt><dd>${q.item} ${q.level}<br>${q.source}, ${q.checkedOn} 확인</dd></div>`:""}<div><dt>출처</dt><dd>${srcs(x)}</dd></div></dl>${x.tel?`<div class="btns" style="margin-top:14px"><a class="btn" href="tel:${x.tel}">전화 문의 ${x.tel}</a></div>`:""}</section>`:`<div class="note"><b>실제 장인을 찾는 중입니다.</b> 공개된 자료에서 이 지역의 ${m.craft} 장인을 확인하지 못했습니다.</div>`}
+  <section><h2 class="h2">${m.craft} 이야기</h2>${m.story.map(t=>`<p style="margin-top:10px;max-width:60ch">${t}</p>`).join("")}</section>
+  <div class="film"><div class="scr" id="scr">${m.video?`<video src="${m.video}" controls playsinline></video>`:still(id)}</div>${m.video?"":`<div class="cap" id="cap">${m.steps[0]}</div><div class="ctl"><button type="button" class="btn" id="play" data-act="play">재생</button><input type="range" id="seek" data-in="seek" min="0" max="3.999" step="0.01" value="0" aria-label="영상 위치"></div>`}<div style="padding:0 14px 6px" class="capt"><span>작업 과정을 그림으로 만든 영상</span><label class="up">실제 영상 넣어 보기<input type="file" id="vin" data-in="video" accept="video/*"></label></div></div>
+  </div>
+  <section class="panel stack" aria-label="체험 예약 시연"><div><p style="margin-bottom:8px"><span class="tag wait">예약 화면 시연</span></p><h2 class="h2">${m.cls}</h2><p style="color:var(--soft)">${x?x.who+"와 관계없는 가상의 공방입니다.":"가상의 공방입니다."}</p><p>1인 ${won(m.price)}, ${m.mins/60}시간. ${m.bring}.</p></div>
+  <div><div class="cal-h"><button type="button" id="cp" data-act="mon" data-d="-1" aria-label="이전 달" ${S.cal<=today().slice(0,7)?"disabled":""}>‹</button><b>${y}년 ${mo}월</b><button type="button" id="cn" data-act="mon" data-d="1" aria-label="다음 달" ${S.cal>=maxDay().slice(0,7)?"disabled":""}>›</button></div><div class="cal">${g}</div></div>
+  <div><span class="lab">${say(S.date)} 시작 시간</span><div class="chips">${SESSIONS.map(x=>{const l=seats(id,S.date,x[0]);return `<label class="chip"><input type="radio" name="tm" id="t-${x[1]}" data-in="time" value="${x[0]}" ${S.time===x[0]&&l>0?"checked":""} ${l<1?"disabled":""}><span>${x[0]} ${l<0?"운영 안 함":l?l+"자리 남음":"마감"}</span></label>`}).join("")}</div></div>
+  <div><span class="lab">인원</span>${stepper("mn",S.n,1,8,"명","n")}</div>
+  ${S.time&&left>0&&!ok?`<div class="note red">${left}자리만 남아 ${S.n}명은 예약할 수 없습니다. 인원이나 시간을 바꿔 주세요.</div>`:""}
+  <button type="button" class="btn" id="mbook" data-act="mbook" data-id="${id}" ${ok?"":"disabled"}>${ok?`${say(S.date)} ${S.time} 예약하기, ${won(m.price*S.n)}`:S.time&&left>0?"자리가 모자랍니다":"시작 시간을 골라 주세요"}</button>
+  <p style="font-size:15px;color:var(--soft)">3일 전까지 전액 환불, 1~2일 전 50% 환불, 당일은 환불되지 않습니다(예시 규정).</p></section></div></div>`}
+
+function good(g){const l=stock(g),mk=g.stock===null,q=Math.min(S.gq[g.id]||1,mk?5:Math.max(1,l)),sh=S.gship[g.id]||"ship",out=l<1,tot=g.price*q+(sh==="ship"?SHIP:0);
+  return `<article class="good"><div class="im">${goodArt(g)}</div><div class="bd"><div><h2>${g.n}</h2><p style="color:var(--soft);font-size:15px">${town(g.p)} ${MAKERS[g.p].craft}</p><p style="margin-top:8px">${g.d}</p><p class="price" style="margin-top:8px">${won(g.price)}</p></div><dl class="facts" style="margin:0"><div><dt>재고</dt><dd>${mk?"주문 제작":out?"<b>품절</b>":l+"점 남음"}</dd></div><div><dt>제작 기간</dt><dd>${g.lead}</dd></div><div><dt>손질법</dt><dd>${g.care}</dd></div></dl>
+  <details ${S["dt"+g.id]?"open":""} data-dt="${g.id}"><summary>배송과 환불 안내</summary><ul><li>배송비 ${won(SHIP)}, 발송 뒤 2~3일 걸립니다. 제주·섬 지역은 추가 비용이 생길 수 있습니다.</li>${mk?"<li>주문 제작품은 제작을 시작하면 취소와 환불이 제한됩니다.</li>":"<li>받은 날부터 7일 안에 반품할 수 있습니다. 단순 변심이면 반품 배송비를 냅니다.</li>"}<li>깨지거나 설명과 다르면 배송비 없이 교환하거나 환불합니다.</li><li>실제 판매 전 공방의 규정으로 바꿔야 하는 예시입니다.</li></ul></details>
+  ${out?`<button type="button" class="btn" disabled>품절</button>`:`<div class="btns" style="justify-content:space-between">${stepper("q"+g.id,q,1,mk?5:l,"점",'gq" data-id="'+g.id)}<select id="s${g.id}" data-in="gship" data-id="${g.id}" aria-label="${g.n} 받는 방법" style="width:auto"><option value="ship">택배로 받기</option><option value="pick" ${sh==="pick"?"selected":""}>공방에서 받기</option></select></div>${mk?`<label class="check"><input type="checkbox" id="c${g.id}" data-in="gok" data-id="${g.id}" ${S.gok[g.id]?"checked":""}><span>제작을 시작하면 취소가 제한된다는 점을 확인했습니다.</span></label>`:""}<button type="button" class="btn" id="b${g.id}" data-act="gbuy" data-id="${g.id}" ${mk&&!S.gok[g.id]?"disabled":""}>주문하기, ${won(tot)}</button>`}</div></article>`}
+
+function rent(id){const h=HANBOK[id],off=h.off.includes(D(S.date).getDay()),sel=S.hsz[id]||{},n=need(sel),o=S.hopt[id]??1,st=S.hst[id]||600,end=o===2?1080:st+RENT[o][1],late=end>1080,past=S.date===today()&&st<nowM();
+  const lab={yes:["okt","야외 촬영 가능"],cond:["wait","야외 촬영 조건부"],no:["bad","절경 촬영 불가"]}[h.outdoor];
+  return `<article class="shop"><div class="im" style="background:${GB[id]}">${robe(h.c,GB[id]).replace("slice","meet")}</div><div class="bd"><div><h2>${h.shop}</h2><p>${town(id)}, ${offText(h.off)} 휴무 <span class="tag wait">예시</span></p></div><dl class="facts" style="margin:0"><div><dt>야외 촬영</dt><dd><span class="tag ${lab[0]}">${lab[1]}</span><br>${h.out}</dd></div><div><dt>반납 장소</dt><dd>${h.back}</dd></div></dl>
+  ${off?`<div class="note red">${say(S.date)}은 쉬는 날입니다. 위에서 다른 날짜를 골라 주세요.</div>`:`<div class="cols stack"><div><span class="lab">사이즈</span>${sizeList(id,sel,"hsz",null)}</div><div class="stack" style="align-content:start"><fieldset><legend>대여 시간</legend><div class="chips">${RENT.map((r,i)=>`<label class="chip"><input type="radio" name="o${id}" id="o${id}${i}" data-in="hopt" data-id="${id}" value="${i}" ${o===i?"checked":""}><span>${r[0]} ${won(h.pr[i])}</span></label>`).join("")}</div></fieldset><div><label for="t${id}">시작 시간</label><select id="t${id}" data-in="hst" data-id="${id}">${[540,600,660,720,780,840,900,960].map(t=>`<option value="${t}" ${t===st?"selected":""}>${hm(t)}</option>`).join("")}</select></div><p>${late?`<b style="color:var(--honghwa)">18:00까지 반납해야 합니다. 시작 시간을 당기거나 대여 시간을 줄여 주세요.</b>`:past?`<b style="color:var(--honghwa)">이미 지난 시간입니다.</b>`:`반납은 ${hm(end)}까지입니다.`}</p>
+  <button type="button" class="btn" id="hb${id}" data-act="hbook" data-id="${id}" ${!n||late||past?"disabled":""}>${n?`${n}벌 예약하기, ${won(n*h.pr[o])}`:"사이즈를 골라 주세요"}</button></div></div>`}</div></article>`}
+
+const COAST="126.66 37.78,126.62 37.45,126.75 37.2,126.62 37.03,126.85 36.95,126.5 37.02,126.3 36.95,126.13 36.82,126.15 36.65,126.35 36.6,126.33 36.42,126.5 36.5,126.5 36.3,126.55 36.1,126.72 35.98,126.6 35.8,126.48 35.62,126.7 35.58,126.45 35.45,126.35 35.25,126.3 35.05,126.4 34.85,126.27 34.7,126.5 34.4,126.55 34.3,126.75 34.45,126.9 34.45,127.1 34.55,127.3 34.45,127.4 34.7,127.5 34.85,127.65 34.7,127.75 34.9,128 34.95,128.1 34.8,128.4 34.85,128.6 34.7,128.7 34.9,128.6 35.1,128.95 35.05,129.15 35.15,129.3 35.35,129.4 35.5,129.5 35.7,129.5 35.95,129.57 36.07,129.4 36.05,129.38 36.3,129.43 36.6,129.42 37,129.33 37.2,129.15 37.45,128.95 37.78,128.8 37.95,128.6 38.2,128.5 38.4,128.36 38.61,128.3 38.4,128.1 38.32,127.8 38.32,127.5 38.3,127.2 38.32,127.1 38.25,126.98 38.1,126.85 37.98",
+ JEJU="126.16 33.3,126.27 33.22,126.55 33.24,126.8 33.33,126.93 33.46,126.8 33.55,126.5 33.51,126.3 33.46";
+function map(){const X=a=>(a-125.75)*98,Y=b=>(38.75-b)*121,pl=s=>s.split(",").map(p=>{const[a,b]=p.split(" ").map(Number);return X(a).toFixed(1)+","+Y(b).toFixed(1)}).join(" ");
+  const side={inje:[-16,-14,"end"],cheorwon:[-16,-14,"end"],taean:[24,-10,"start"],daegwallyeong:[-20,6,"end"],donghae:[-20,14,"end"],jeju:[0,-30,"middle"],tongyeong:[0,32,"middle"],hwasun:[20,2,"start"],ulsan:[-20,-2,"end"],sinan:[0,-26,"middle"],hapcheon:[0,-26,"middle"],boseong:[0,32,"middle"]};
+  return `<svg viewBox="-85 0 495 690" role="group" aria-label="절경 위치를 나타낸 우리나라 약도"><g stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5" fill="#F7FAF8"><polygon points="${pl(COAST)}"/><polygon points="${pl(JEJU)}"/></g>${IDS.map(i=>{const p=PLACES[i],x=X(p.lon),y=Y(p.lat),on=i===S.spot,[a,b,an]=side[i],shut=!sceneStatus(i,S.date).open;
+   return `<g class="pin" id="pin-${i}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${p.region} ${p.name}${shut?", 고른 날짜 출입 불가":""}" data-act="spot" data-id="${i}"><circle class="halo" cx="${x}" cy="${y}" r="24" fill="transparent"/><rect x="${x-10}" y="${y-10}" width="20" height="20" transform="rotate(45 ${x} ${y})" fill="${shut?"#7A878E":on?"#B8274C":"#1D3F6E"}" stroke="${on?"#F0C24B":"#fff"}" stroke-width="${on?4:2}"/><text x="${x+a}" y="${y+b+5}" text-anchor="${an}" font-size="17" fill="#1E2A33" stroke="#fff" stroke-width="4" paint-order="stroke">${p.region}${shut?" (휴무)":""}</text></g>`}).join("")}<text x="396" y="674" text-anchor="end" font-size="14" fill="#33505C" style="font-weight:500">위치만 나타낸 약도입니다</text></svg>`}
+
+function bk(b){const g=b.type==="goods"&&GOODS.find(x=>x.id===b.ref),t=b.type==="craft"?MAKERS[b.ref].cls:b.type==="hanbok"?"한복, "+HANBOK[b.ref].shop:g.n;
+  const when=b.type==="goods"?`${b.n}점, ${b.ship==="pick"?(b.date>b.made?`${say(b.date)} 공방에서 받기`:"공방에서 받기"):"택배로 받기"}`:b.type==="craft"?`${say(b.date)} ${b.time}, ${b.n}명, ${MAKERS[b.ref].shop}`:`${say(b.date)} ${b.time}부터 ${RENT[b.opt][0]}, ${SIZES.filter(z=>b.sizes[z[0]]).map(z=>z[1]+" "+b.sizes[z[0]]+"벌").join(", ")}. ${HANBOK[b.ref].back}`;
+  const past=b.type!=="goods"&&b.date<today(),rf=b.type==="goods"?1:refund(b),lock=g&&g.stock===null&&b.made<today();
+  return `<article class="bk ${b.off?"off":""}"><div><h3>${t}</h3><p>${when}</p><p>${b.off?`취소함, 환불 ${won(b.back)}`:won(b.price)}</p>${S.ask===b.id?`<p><b style="color:var(--honghwa)">취소하면 ${rf?`${won(b.price*rf)}을 돌려받습니다${rf<1?"(50%)":""}.`:"당일이라 환불되지 않습니다."}</b></p>`:""}</div>${b.off||past?"":lock?"<p>제작을 시작해 취소할 수 없습니다.</p>":`<div class="btns">${S.ask===b.id?`<button type="button" class="btn danger" id="y${b.id}" data-act="cancel" data-id="${b.id}">취소하기</button><button type="button" class="btn ghost" id="n${b.id}" data-act="ask" data-id="">그대로 두기</button>`:`<button type="button" class="btn ghost" id="a${b.id}" data-act="ask" data-id="${b.id}">${g?"주문":"예약"} 취소</button>`}</div>`}</article>`}
+
+/* ═══════════ 7. 동작 ═══════════ */
+let route=[],raf=0,T=0,playing=false,tt;
+function draw(top){ stop(); const a=document.activeElement&&document.activeElement.id;
+  const[v,id]=route; $("#main").innerHTML=(VIEW[v]||VIEW.course)(id);
+  document.querySelectorAll("nav a").forEach(e=>{e.hash==="#/"+v?e.setAttribute("aria-current","page"):e.removeAttribute("aria-current")});
+  if(top){scrollTo(0,0);$("#main").focus({preventScroll:true})} else if(a){const e=document.getElementById(a);if(e)e.focus({preventScroll:true})} }
+function go(){const h=location.hash.replace(/^#\/?/,"").split("/");route=[VIEW[h[0]]?h[0]:"course",h[1]||""];S.ask=null;S.open=null;S.time=null;S.cal=null;T=0;draw(true)}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),4200)}
+const push=(b)=>DB.bk.push({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),made:today(),...b});
+function stop(){cancelAnimationFrame(raf);playing=false;const p=$("#play");if(p)p.textContent=T>=3.99?"다시 보기":"재생"}
+function frame(){const s=$("#scr"),id=route[1];if(!s||!$("#cap"))return;s.innerHTML=svg(640,360,FILM[MAKERS[id].film](T));const c=MAKERS[id].steps[Math.floor(T)];if($("#cap").textContent!==c)$("#cap").textContent=c;$("#seek").value=T}
+function play(){ if(playing)return stop(); if(T>=3.99)T=0; playing=true;$("#play").textContent="멈춤";let l=performance.now();
+  const f=n=>{T=Math.min(3.999,T+(n-l)/4000);l=n;frame();if(T>=3.999)return stop();raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+const ACT={
+ n(e){S.n=cl(S.n+ +e.d,1,8);S.csz={};draw()},
+ patch(e){S.region=S.region===e.id?"all":e.id;S.open=null;draw()},
+ fixb(e){S.budget=Math.min(300000,+e.v);draw()}, fixd(e){S.date=e.v;draw()}, fixr(){S.region="all";draw()},
+ open(e){S.open=e.k||null;S.csz={};S.cok=false;draw()},
+ csz(e){S.csz[e.z]=Math.max(0,(S.csz[e.z]||0)+ +e.d);draw()},
+ cbook(e){const c=S.res.out.find(x=>x.key===e.k);if(!c)return;
+  const g=c.book.goods&&GOODS.find(x=>x.id===c.book.goods),b=c.book; // 하나라도 안 되면 아무것도 예약하지 않는다
+  if(b.craft&&seats(c.id,c.date,b.craft.time)<c.n||b.hanbok&&(need(S.csz)!==c.n||SIZES.some(z=>(S.csz[z[0]]||0)>Math.max(0,sizeLeft(c.id,c.date,z[0]))))||g&&stock(g)<c.n){draw();return toast("그사이 자리나 재고가 바뀌었습니다. 코스를 다시 확인해 주세요.")}
+  if(b.craft)push({type:"craft",ref:c.id,date:c.date,time:b.craft.time,n:c.n,price:MAKERS[c.id].price*c.n});
+  if(b.hanbok)push({type:"hanbok",ref:c.id,date:c.date,time:hm(b.hanbok.start),opt:b.hanbok.opt,sizes:{...S.csz},n:c.n,price:HANBOK[c.id].pr[b.hanbok.opt]*c.n});
+  if(g)push({type:"goods",ref:g.id,date:c.date,time:"",ship:"pick",n:c.n,price:g.price*c.n});
+  save();S.csz={};location.hash="#/my";toast("코스를 예약했습니다.")},
+ mon(e){const[y,m]=S.cal.split("-").map(Number);S.cal=iso(new Date(y,m-1+ +e.d,1)).slice(0,7);draw()},
+ day(e){S.date=e.v;S.time=null;draw()},
+ mbook(e){const id=e.id;if(!S.time||seats(id,S.date,S.time)<S.n)return draw();push({type:"craft",ref:id,date:S.date,time:S.time,n:S.n,price:MAKERS[id].price*S.n});save();toast(`${say(S.date)} ${S.time} 체험을 예약했습니다.`);S.time=null;draw()},
+ play,
+ gq(e){const g=GOODS.find(x=>x.id===e.id),m=Math.min(5,stock(g)===Infinity?5:99);S.gq[e.id]=cl((S.gq[e.id]||1)+ +e.d,1,g.stock===null?m:stock(g));draw()},
+ gbuy(e){const g=GOODS.find(x=>x.id===e.id),q=S.gq[g.id]||1,sh=S.gship[g.id]||"ship";if(stock(g)<q)return draw();push({type:"goods",ref:g.id,date:today(),time:"",ship:sh,n:q,price:g.price*q+(sh==="ship"?SHIP:0)});save();S.gq[g.id]=1;S.gok[g.id]=false;toast(`${g.n} ${q}점을 주문했습니다.`);draw()},
+ hsz(e){const s=S.hsz[e.id]=S.hsz[e.id]||{};s[e.z]=cl((s[e.z]||0)+ +e.d,0,Math.max(0,sizeLeft(e.id,S.date,e.z)));draw()},
+ hbook(e){const id=e.id,s=S.hsz[id]||{},n=need(s),o=S.hopt[id]??1,st=S.hst[id]||600;if(!n||SIZES.some(z=>(s[z[0]]||0)>Math.max(0,sizeLeft(id,S.date,z[0]))))return draw();push({type:"hanbok",ref:id,date:S.date,time:hm(st),opt:o,sizes:{...s},n,price:n*HANBOK[id].pr[o]});save();S.hsz[id]={};toast(`한복 ${n}벌을 예약했습니다.`);draw()},
+ spot(e){S.spot=e.id;route[1]="";try{history.replaceState(null,"","#/view/"+e.id)}catch(x){}draw();if(innerWidth<760)$("#spot").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})},
+ usespot(){S.region=S.spot;if(!S.kinds.includes("view"))S.kinds.push("view");S.searched=true;location.hash="#/course"},
+ unphoto(){PHOTO[S.spot]="";savePhoto();draw()},
+ exportFile(){const keep={};for(const k of IDS)if(PHOTO[k])keep[k]=PHOTO[k];const html=SRC.replace(/const PHOTO_IN_FILE=\{[^}]*\};/,()=>"const PHOTO_IN_FILE="+JSON.stringify(keep)+";");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="ieumjigi-photo.html";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(`사진 ${Object.keys(keep).length}장을 넣은 파일을 저장했습니다.`)},
+ ask(e){S.ask=e.id||null;draw()},
+ cancel(e){const b=DB.bk.find(x=>x.id===e.id);if(!b)return;b.back=b.price*(b.type==="goods"?1:refund(b));b.off=true;S.ask=null;save();toast(b.type==="goods"?"주문을 취소했습니다.":"예약을 취소했습니다. 자리가 다시 열렸습니다.");draw()}
+};
+function savePhoto(){try{localStorage.setItem(PKEY,JSON.stringify(PHOTO));return true}catch(e){return false}}
+const IN={
+ gf(e){S.gf=e.value;draw()},
+ hf(e){S.hf=e.value;draw()},
+ region(e){S.region=e.value;S.open=null;draw()},
+ date(e){const v=e.value;if(!v||v<today()||v>maxDay()){toast(`${say(today())}부터 ${say(maxDay())}까지 고를 수 있습니다.`);return draw()}S.date=v;S.time=null;S.hsz={};S.open=null;draw()},
+ kind(e){S.kinds=Object.keys(KN).filter(k=>k===e.value?e.checked:S.kinds.includes(k));S.open=null;draw()},
+ budget(e){S.budget=+e.value;S.open=null;draw()},
+ time(e){S.time=e.value;draw()}, cok(e){S.cok=e.checked;draw()},
+ gship(e){S.gship[e.dataset.id]=e.value;draw()}, gok(e){S.gok[e.dataset.id]=e.checked;draw()},
+ hopt(e){S.hopt[e.dataset.id]=+e.value;draw()}, hst(e){S.hst[e.dataset.id]=+e.value;draw()},
+ video(e){const f=e.files[0];if(!f)return;stop();const v=document.createElement("video");v.controls=true;v.playsInline=true;v.src=URL.createObjectURL(f);v.onerror=()=>{draw();toast("이 브라우저에서 재생할 수 없는 영상입니다. MP4 파일로 바꿔 보세요.")};$("#scr").replaceChildren(v);const c=$("#cap");if(c){c.remove();$(".film .ctl").remove()}toast("이 화면을 떠나면 넣은 영상은 사라집니다.")},
+ photo(e){const f=e.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f),id=S.spot;im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);PHOTO[id]=c.toDataURL("image/jpeg",.75);const ok=savePhoto();draw();toast(ok?"사진을 넣었습니다. 이 브라우저에만 저장됩니다.":"사진을 넣었지만 저장 공간이 모자라 창을 닫으면 사라집니다.")};im.onerror=()=>toast("열 수 없는 사진입니다. JPG나 PNG로 바꿔 보세요.");im.src=u}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled)ACT[b.dataset.act](b.dataset)});
+document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest(".pin");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();ACT.spot(b.dataset)}});
+document.addEventListener("change",e=>{const f=e.target.dataset.in;if(f&&f!=="seek")IN[f](e.target)});
+document.addEventListener("input",e=>{if(e.target.id==="budget")$("#bo").textContent=won(+e.target.value);if(e.target.id==="seek"){const v=+e.target.value;stop();T=v;frame();stop()}});
+document.addEventListener("toggle",e=>{if(e.target.dataset&&e.target.dataset.dt)S["dt"+e.target.dataset.dt]=e.target.open},true);
+document.addEventListener("submit",e=>{e.preventDefault();S.searched=true;S.open=null;draw();const r=$("#result");r.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+addEventListener("hashchange",go);
+addEventListener("storage",e=>{if(e.key===KEY){try{DB=JSON.parse(e.newValue)||{bk:[]}}catch(x){}draw()}});
+go();
+</script>
+</body>
+</html>
