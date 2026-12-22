@@ -88,6 +88,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--jjok);margin:0}
 .thread li:last-child::before{display:none}
 .thread li::after{content:"";position:absolute;left:58px;top:7px;width:12px;height:12px;background:var(--k,var(--jjok));border:2px solid #fff;outline:1px solid var(--jjok);transform:rotate(45deg)}
 .thread time{font-weight:700;font-variant-numeric:tabular-nums}
+.thread time small{display:block;font-weight:500;font-size:13px;color:var(--soft);line-height:1.3}.thread p.jam{color:#8A5A00;font-weight:600}.thread p.tight{color:var(--honghwa);font-weight:700}
 .thread b{display:block;line-height:1.5}.thread p{font-size:15px;color:var(--soft)}
 .note{border-left:4px solid var(--chija);background:#FFF9E6;padding:10px 14px;font-size:15px;margin-top:14px}
 .note.red{border-color:var(--honghwa);background:#FBEDF0}
@@ -181,14 +182,77 @@ details ul{font-size:15px;color:var(--soft);display:grid;gap:4px;padding-bottom:
   .bk{grid-template-columns:1fr auto;align-items:center}
 }
 @media(min-width:1000px){.goods{grid-template-columns:repeat(3,1fr)}}
+
+/* 조각 모음 */
+.got,.maker p.got{font-size:15px;font-weight:700;color:var(--ssuk)}
+.pieces{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;max-width:760px;background:#fff}
+.piece{position:relative;aspect-ratio:300/190;overflow:hidden;text-decoration:none}
+.piece svg{position:absolute;inset:0}
+.piece::after{content:"";position:absolute;inset:4px;border:2px dashed #fff;pointer-events:none}
+.piece span{position:absolute;left:8px;bottom:8px;background:#fff;color:var(--soft);font-size:13px;font-weight:700;line-height:1.35;padding:2px 6px}
+.piece:not(.on) svg{filter:grayscale(1);opacity:.28}.piece:not(.on)::after{border-color:#9FB0B5}
+.piece.on span{background:var(--jjok);color:#fff}
+.piece:focus-visible{outline-offset:-3px;z-index:1}
+@media(min-width:760px){.pieces{grid-template-columns:repeat(4,1fr)}.piece span{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.piece.new svg{animation:sew .7s ease-out}@keyframes sew{from{transform:scale(1.35);opacity:0}to{transform:none;opacity:1}}}
+
+/* 인쇄용 A4 일정표: 화면과 따로 짠 종이 한 장 */
+#sheet{display:none}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  body.pr{background:#fff;padding:0}
+  body.pr>*{display:none}
+  body.pr>#sheet{display:flex}
+}
+#sheet{flex-direction:column;min-height:268mm;font-size:10pt;line-height:1.5;color:var(--meok);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#sheet h1{font-size:21pt;font-weight:800;line-height:1.25}
+#sheet h2{font-size:11.5pt;font-weight:800;color:var(--jjok);margin-bottom:1.5mm}
+.s-top{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;padding-bottom:4mm}
+.s-top small{display:block;font-size:10pt;font-weight:800;color:var(--jjok);margin-bottom:1mm}
+.s-day{text-align:right;white-space:nowrap;line-height:1.4}.s-day b{display:block;font-size:14pt}
+.s-art{display:flex;height:33mm}
+.s-art>div{position:relative;overflow:hidden;flex:1}.s-art>div:first-child{flex:2}
+.s-art svg,.s-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s-art>div::after{content:"";position:absolute;inset:1.2mm;border:.5mm dashed rgba(255,255,255,.85)}
+.s-cols{display:grid;grid-template-columns:1.12fr 1fr;gap:9mm;margin-top:6mm}
+.s-time{width:100%;border-collapse:collapse}
+.s-time td{vertical-align:top;padding:0 0 3mm;position:relative}
+.s-time td:first-child{width:15mm;font-weight:800;font-size:11.5pt;line-height:1.3;font-variant-numeric:tabular-nums}
+.s-time td:first-child small{display:block;font-weight:500;font-size:9pt;color:var(--soft)}
+.s-time td:nth-child(2){width:8mm}
+.s-time td:nth-child(2)::before{content:"";position:absolute;left:1.6mm;top:1.5mm;bottom:-1.5mm;border-left:.5mm dashed var(--jjok)}
+.s-time tr:last-child td:nth-child(2)::before{display:none}
+.s-time i{position:absolute;left:.4mm;top:1mm;width:2.9mm;height:2.9mm;transform:rotate(45deg);background:var(--k);border:.3mm solid var(--jjok)}
+.s-time b{display:block;font-size:11.5pt;line-height:1.3}
+.s-time span{color:var(--soft)}
+.s-time b{display:flex;justify-content:space-between;gap:3mm}.s-time em{font-style:normal;font-size:10pt;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.s-time u{text-decoration:none;color:#8A5A00;font-weight:600}.s-time strong{display:block;color:var(--honghwa)}.s-time .move b{font-size:10pt}.s-time .move td{padding-bottom:2.2mm}.s-time .move td:first-child{font-size:10pt}
+.s-sum{border-top:.5mm solid var(--meok);padding-top:2mm;display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.s-sum b{font-size:14pt}.s-fine{font-size:9pt;color:var(--soft)}
+.s-info{display:grid;gap:4.5mm;align-content:start}
+.s-cols h3{font-size:11.5pt;font-weight:800;margin-bottom:1mm}
+.s-cols dl>div{display:grid;grid-template-columns:13mm 1fr;gap:2mm;padding:1mm 0;border-top:.2mm solid var(--line)}
+.s-cols dt{font-weight:700}.s-tel{font-weight:800;font-size:11pt;white-space:nowrap}
+.s-check{border-top:.5mm solid var(--jjok);padding-top:3mm;margin-top:5mm}
+.s-check{display:grid;grid-template-columns:1.12fr 1fr;gap:9mm}
+.s-check ul{display:grid;gap:1.2mm}.s-check .rule li::before{width:1.4mm;height:1.4mm;margin:1.9mm 0 0 1mm;border:0;background:var(--jjok);transform:rotate(45deg)}
+.s-left .s-block{margin-top:5mm}
+.s-check li{display:grid;grid-template-columns:3.4mm 1fr;gap:2mm}
+.s-check li::before{content:"";width:3.4mm;height:3.4mm;margin-top:.9mm;border:.3mm solid var(--meok)}
+.s-memo{flex:1;min-height:17mm;margin-top:5mm;display:flex;flex-direction:column}
+.s-memo div{flex:1;background:repeating-linear-gradient(#fff 0 7.7mm,var(--line) 7.7mm 8mm)}
+.fit1 .s-art{height:18mm}.fit1 .s-time td{padding-bottom:2mm}.fit1 .s-cols{margin-top:4mm}.fit1 .s-info{gap:3mm}
+.fit2 .s-memo,.fit3 .s-art{display:none}.fit2 .s-check{margin-top:3mm}
+#sheet.measure{display:flex;position:absolute;left:0;top:0;width:186mm;min-height:0;visibility:hidden}
+.s-foot{margin-top:3mm;font-size:9pt;color:var(--soft);line-height:1.4}
 </style>
 </head>
 <body>
-<div class="demo"><div class="wrap"><b>시연판</b> 장인 소개와 절경 정보는 실제입니다. ‘시연’ 공방·한복점과 상품, 가격, 남은 자리는 예시이고 예약과 결제는 되지 않습니다.</div></div>
+<div class="demo"><div class="wrap"><b>시연판</b> 장인 소개와 절경 정보는 실제입니다. ‘시연’ 공방·한복점과 상품, 가격, 남은 자리, 이동 거리와 시간, 조각 인원은 예시이고 예약과 결제는 되지 않습니다.</div></div>
 <header class="top"><div class="wrap"><a class="brand" href="#/course">이음지기</a>
 <nav aria-label="주 메뉴"><a href="#/course">코스</a><a href="#/maker">장인·체험</a><a href="#/goods">공예품</a><a href="#/hanbok">한복</a><a href="#/view">절경</a><a href="#/my">내 예약</a></nav></div></header>
 <main id="main" tabindex="-1"><noscript><div class="wrap">이 앱을 쓰려면 브라우저에서 자바스크립트를 켜 주세요.</div></noscript></main>
 <div id="toast" role="status" aria-live="polite"></div>
+<section id="sheet" aria-hidden="true"></section>
 <script>
 "use strict";
 const SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
@@ -289,6 +353,22 @@ const PLACES = {
   go:"내비게이션에 ‘대한다원’을 입력하세요. 매표소에서 삼나무 길을 지나면 차밭입니다.",
   block:["정기 휴무 없음","반려동물 입장, 드론 촬영, 음식물 반입 금지"],
   tel:"061-852-4540", telName:"대한다원", addr:"전남광주통합특별시 보성군 보성읍 녹차로 763-65" }
+};
+
+/* 시간표에 쓰는 도착 지점과 그곳에서 하는 일 */
+const VISIT={
+ inje:["자작나무숲 주차장","편도 3.2km 오르막을 걸어 숲을 보고 내려오기"],
+ cheorwon:["순담매표소","절벽에 매단 3.6km 길 걷기"],
+ taean:["신두리사구센터","나무 데크와 모랫길 60분 코스 걷기"],
+ daegwallyeong:["삼양라운드힐","해발 1,140m 전망대에 오르고 초원 걷기"],
+ donghae:["무릉별유천지","두 호수 둘레와 전망대 걷기"],
+ jeju:["용머리해안 공영주차장","물결 모양 바위 해안 한 바퀴 걷기"],
+ tongyeong:["소매물도","4.2km 섬 한 바퀴 걷고 망태봉 오르기"],
+ hwasun:["이서커뮤니티센터","버스로 들어가 전망대와 망향정 보기"],
+ ulsan:["배내2공영주차장","왕복 12km 임도를 걸어 억새 평원 보기"],
+ sinan:["홍도","마을에서 전망대까지 계단길 걷기"],
+ hapcheon:["황매산군립공원","정상 아래 평원 산책로 걷기"],
+ boseong:["대한다원","삼나무 길을 지나 계단식 차밭 걷기"]
 };
 
 /* 실제 장인과 체험장: 공개된 보도와 관광 안내에서 확인한 정보.
@@ -412,7 +492,7 @@ const D=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
 const today=()=>iso(new Date()), nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const maxDay=()=>add(today(),180);
-const say=s=>{const d=D(s);return `${d.getMonth()+1}월 ${d.getDate()}일(${DAY[d.getDay()]})`};
+const say=s=>{const d=D(s);return `${d.getMonth()+1}월 ${d.getDate()}일 ${DAY[d.getDay()]}요일`};
 const diff=s=>Math.round((D(s)-D(today()))/864e5);
 const rnd=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;return(h>>>0)/4294967296};
 const offText=o=>o.map(x=>DAY[x]+"요일").join(", ");
@@ -422,6 +502,7 @@ const KEY="ieumjigi-v2", PKEY="ieumjigi-v1-photo"; let saveOK=true, DB={bk:[]}, 
 try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&Array.isArray(v.bk))DB=v}catch(e){saveOK=false}
 try{PHOTO={...PHOTO_IN_FILE,...(JSON.parse(localStorage.getItem(PKEY)||"{}")||{})}}catch(e){PHOTO={...PHOTO_IN_FILE}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));saveOK=true}catch(e){saveOK=false}};
+DB.badge=DB.badge||{}; // 받은 조각: 지역 → {date, bk}
 const live=t=>DB.bk.filter(b=>b.type===t&&!b.off);
 
 /* ═══════════ 3. 규칙 ═══════════ */
@@ -456,25 +537,56 @@ const stock=g=>g.stock===null?Infinity:g.stock-live("goods").filter(b=>b.ref===g
 const pickGood=(id,n)=>GOODS.filter(g=>g.p===id&&stock(g)>=n).sort((a,b)=>(a.stock===null)-(b.stock===null)||a.price-b.price)[0];
 const refund=b=>{const d=diff(b.date);return d>=3?1:d>=1?.5:0};
 
+const span=m=>[m>=60?Math.floor(m/60)+"시간":"",m%60?m%60+"분":""].filter(Boolean).join(" ");
+
+/* 도로 정체: 요일과 시간대별 배율. 시연용 값이며, 실제 교통 정보로 바꿀 때는 drive()만 고치면 됩니다.
+   [시작 시, 끝 시, 배율] — 표에 없는 시간은 평소 속도 */
+const JAM={
+ week:[[7,9,1.4],[12,13,1.1],[17,19,1.5]],                 // 월~목
+ fri:[[7,9,1.4],[12,15,1.2],[15,20,1.6]],                  // 금: 오후부터 나들이 차량
+ sat:[[8,12,1.5],[12,17,1.3],[17,19,1.2]],                 // 토: 오전 내려가는 길
+ sun:[[9,12,1.2],[12,14,1.3],[14,20,1.6]]                  // 일·공휴일: 오후 올라오는 길
+};
+const SPEED=40; // 평소 평균 시속(km)
+function drive(date,at,base){ // at: 출발 시각(분), base: 안 막힐 때 걸리는 시간(분)
+  const w=D(date).getDay(),h=Math.floor(at/60),rest=w!==0&&HOLI[date],kind=w===0||rest?"sun":w===6?"sat":w===5?"fri":"week";
+  const hit=JAM[kind].find(x=>h>=x[0]&&h<x[1]),min=Math.ceil(base*(hit?hit[2]:1)/5)*5,more=min-base,when=`${rest?"공휴일":DAY[w]+"요일"} ${h}시대`;
+  return {km:Math.round(base*SPEED/60),min,more,note:more?`${when} 정체로 평소보다 ${more}분 더 걸림`:`${when}는 막히지 않음`};
+}
+
+/* 조각: 체험을 마치면 지역마다 하나. 인원은 예시이며 서버가 생기면 crowd()만 바꾸면 됩니다 */
+const crowd=id=>40+Math.floor(rnd("piece"+id)*180)+(DB.badge[id]?1:0);
+const gotText=id=>`${DB.badge[id]?"나를 포함해 ":""}${crowd(id)}명이 이 조각을 모았어요`;
+const finished=b=>b.date<today()||b.date===today()&&nowM()>=SESSIONS.find(x=>x[0]===b.time)[1]+MAKERS[b.ref].mins;
+
 /* ═══════════ 4. 코스 만들기 ═══════════ */
 const KN={craft:"공예 체험",goods:"공예품 구매",hanbok:"한복",view:"절경"};
 const KC={craft:"#B8274C",goods:"#F0C24B",hanbok:"#7A4B8C",view:"#2E8C86",lunch:"#C3CFCD",move:"#fff"};
 /* kinds를 하루에 배치해 본다. late=false면 공방 먼저, true면 절경 먼저 */
-function plan(id,kinds,late,s,n){
+function plan(id,kinds,late,s,n){ // 길이 막혀 일정이 넘치면 점심을 40분으로 줄여 다시 맞춘다
+  const a=planDay(id,kinds,late,s,n,60); if(!a.fail)return a;
+  const b=planDay(id,kinds,late,s,n,40); return b.fail?a:b;
+}
+function planDay(id,kinds,late,s,n,eat){
   const p=PLACES[id],mk=MAKERS[id],hb=HANBOK[id],has=k=>kinds.includes(k),st=[],book={};
   const fail=(k,why)=>({fail:true,k,why});
   let t=540,cost=0,ate=false,at=null;
   if(p.ferry&&has("view")){ const f=p.ferry;
     if(kinds.length>1||late)return fail(kinds.find(k=>k!=="view")||"view","배 시간 때문에 섬과 같은 날 넣을 수 없어 1박 2일을 권함");
     if(s===today()&&nowM()>f.out-60)return fail("view","오늘 떠날 배가 이미 출발함");
-    t=f.out-30; st.push({k:"move",a:t,b:f.out,title:p.region==="신안"?"목포에서 배 타기":"통영에서 배 타기",sub:`${f.port}, ${hm(f.out)} 출항 기준`,c:0});
-    st.push({k:"view",a:f.arr,b:f.back,title:p.name,sub:`걷기 ${p.level}. 배 왕복 어림`,c:p.fee}); st.push({k:"lunch",a:f.back,b:f.back,title:"섬에서 나오는 배",sub:`${hm(f.back)} 출항 기준. 점심은 섬에서 먹거나 준비, 1인 예상`,c:LUNCH}); st.push({k:"move",a:f.home,b:f.home,title:"항구에 도착",sub:"바다 사정에 따라 늦어질 수 있음",c:0});
+    const isle=p.name,add=(k,a,b,title,sub,c=0)=>st.push({k,a,b,title,sub,c});
+    add("move",f.out-30,f.out,"배표 받고 타기",`${f.port}, ${hm(f.out)} 출항`);
+    add("move",f.out,f.arr,`배로 ${span(f.arr-f.out)} 이동`,`${f.port}에서 ${isle}까지`);
+    add("view",f.arr,f.back,isle,`${span(f.back-f.arr)} 머물기. ${VISIT[id][1]}. 왕복 뱃삯`,p.fee);
+    st[2].sub2=`섬에서 점심 ${won(LUNCH)}`;
+    add("move",f.back,f.home,`배로 ${span(f.home-f.back)} 이동`,`${hm(f.back)} 출항, ${f.port}까지`);
     return {id,kinds,late,date:s,n,st,cost:p.fee+LUNCH,book:{},key:id+"view"};
   }
   if(s===today())t=Math.max(t,Math.ceil((nowM()+60)/30)*30);
   const put=(k,len,title,sub,c=0)=>{st.push({k,a:t,b:t+len,title,sub,c});t+=len;cost+=c};
-  const go=(to)=>{if(at&&at!==to){t+=(at==="view"||to==="view")?p.move:10}at=to};
-  const lunch=()=>{if(!ate){put("lunch",60,"점심",`${p.town||p.region} 근처에서 식사, 1인 예상 비용`,LUNCH);ate=true}};
+  const spot={shop:mk.shop,hb:hb.shop,view:VISIT[id][0]};
+  const go=(to)=>{if(at&&at!==to){const m=(at==="view"||to==="view")?p.move:10;const v=drive(s,t,m);put("move",v.min,`차로 ${v.km}km, ${span(v.min)} 이동`,`${spot[at]}에서 ${spot[to]}까지`);Object.assign(st[st.length-1],{sub2:v.note,km:v.km,min:v.min,jam:v.more>0})}at=to};
+  const lunch=()=>{if(!ate){put("lunch",eat,"점심",`${at==="view"?p.region:p.town||p.region}에서 ${span(eat)} 식사`,LUNCH);ate=true}};
   const work=has("craft")||has("goods"), scene=has("view")||has("hanbok");
   if(late&&!(work&&scene)){t=Math.max(t,780);ate=true}
   function doWork(){
@@ -482,14 +594,14 @@ function plan(id,kinds,late,s,n){
       const ses=SESSIONS[late?1:0],left=seats(id,s,ses[0]);
       if(left<0)return fail("craft",mk.off.includes(D(s).getDay())?`공방 휴무(${offText(mk.off)})`:"예약할 수 있는 시간이 지남");
       if(left<n)return fail("craft",left?`${ses[0]} 체험은 ${left}자리만 남음`:`${ses[0]} 체험 마감`);
-      if(!ate&&t>=660&&t+70<=ses[1])lunch();
+      if(!ate&&t>=660&&t+eat+10<=ses[1])lunch();
       go("shop"); if(t>ses[1])return fail("craft","절경을 보고 나면 체험 시작 시간에 늦음");
-      t=ses[1]; put("craft",mk.mins,mk.cls,mk.shop,mk.price); book.craft={time:ses[0]};
+      t=ses[1]; put("craft",mk.mins,mk.cls,`${mk.shop}에서 ${span(mk.mins)}. ${mk.bring}`,mk.price); book.craft={time:ses[0]};
     }
     if(has("goods")){
       const g=pickGood(id,n); if(!g)return fail("goods","재고 부족");
       if(!has("craft")){if(!ate&&t>=690)lunch();t=Math.max(t,600)}
-      go("shop"); put("goods",30,`${g.n} 고르기`,g.stock===null?`주문 제작, ${g.lead} 받음`:`${mk.shop}에서 1인 1점`,g.price); book.goods=g.id;
+      go("shop"); put("goods",30,`${g.n} 고르기`,g.stock===null?`${mk.shop}에서 주문, ${g.lead} 받기`:`${mk.shop}에서 1인 1점 골라 가져가기`,g.price); book.goods=g.id;
     }
   }
   function doScene(){
@@ -499,13 +611,13 @@ function plan(id,kinds,late,s,n){
       if(allSizes(id,s)<n)return fail("hanbok","빌릴 수 있는 한복이 모자람");
       if(!ate&&t>=690)lunch();
       go("hb"); t=Math.max(t,540);
-      put("hanbok",30,"한복 고르고 갈아입기",hb.shop); h={a:t};
-      if(!has("view")||hb.outdoor==="no")put("hanbok",90,"한복 입고 사진 찍기",hb.outdoor==="no"?"가게 마당과 마을 길":"가게 둘레");
+      put("hanbok",30,"한복 고르고 갈아입기",`${hb.shop}에서 30분`); h={a:t};
+      if(!has("view")||hb.outdoor==="no")put("hanbok",90,"한복 입고 사진 찍기",`${hb.outdoor==="no"?"가게 마당과 마을 길":"가게 둘레"}에서 1시간 30분 촬영`);
       if(hb.outdoor==="no"||!has("view"))ret();
     }
     function ret(){
       go("hb"); const use=t-h.a; let i=use<=120?0:use<=240?1:2;
-      put("hanbok",20,"한복 반납",hb.back.startsWith("빌린 곳에")?hb.shop:hb.back,hb.pr[i]);
+      put("hanbok",20,"한복 반납",`${hb.shop}, ${RENT[i][0].split("(")[0]} 대여료`,hb.pr[i]);
       h.i=i; book.hanbok={start:h.a,opt:i};
     }
     if(has("view")){
@@ -514,7 +626,10 @@ function plan(id,kinds,late,s,n){
       go("view"); t=Math.max(t,o.from); if(o.slots)t=o.slots.find(x=>x>=t)||1440;
       if(t>o.last)return fail("view",`입장 마감(${hm(o.last)}) 뒤에 도착함`);
       if(t+p.stay>o.close)return fail("view",`문 닫는 시각(${hm(o.close)}) 전에 다 볼 수 없음`);
-      put("view",p.stay,p.name,`걷기 ${p.level}. ${o.slots?hm(t)+" 버스투어(따로 예약)":hm(o.last)+(p.region==="울산"||p.region==="합천"?"까지 출발 권장":"까지 입장")}`,p.fee);
+      const wild=id==="ulsan"||id==="hapcheon",early=o.last-t,rest=o.close-t-p.stay;
+      const gate=o.slots?`${hm(t)} 버스투어 타기, 투어는 따로 예약`:wild?`해 지기 ${rest?span(rest)+" 전":"직전"}에 하산`:early?`입장 마감 ${hm(o.last)}보다 ${span(early)} 먼저 도착`:`입장 마감 ${hm(o.last)}에 딱 맞춰 도착`;
+      const tight=!wild&&!o.slots&&rest<=20?`${hm(o.close)}에 문을 닫으니 ${rest?span(rest)+" 전까지":"그 전에"} 나오기`:"";
+      put("view",p.stay,p.name,`${span(p.stay)} 머물기. ${VISIT[id][1]}`,p.fee); Object.assign(st[st.length-1],{sub2:gate,tight});
       if(h&&h.i===undefined)ret();
     }
     if(has("hanbok")&&t>1080)return fail("hanbok","한복점이 닫기 전에 반납할 수 없음");
@@ -523,6 +638,7 @@ function plan(id,kinds,late,s,n){
   for(const f of seq){const r=f(); if(r)return r}
   if(!ate&&t>=690&&t<=930)lunch();
   if(t>1110)return fail(kinds[kinds.length-1],"하루 안에 끝나지 않음");
+  for(let i=st.length-1;i>0;i--){const w=st[i].a-st[i-1].b;if(w>0)st.splice(i,0,{k:"move",a:st[i-1].b,b:st[i].a,title:`자유 시간 ${span(w)}`,sub:`${hm(st[i].a)} ${st[i].title} 전까지 쉬기`,c:0})}
   return {id,kinds,late,date:s,n,st,cost,book,key:id+kinds.join("")+late};
 }
 const subsets=a=>a.reduce((r,x)=>r.concat(r.map(y=>[...y,x])),[[]]).filter(x=>x.length);
@@ -689,7 +805,7 @@ course(){
   <section class="sec" id="result" aria-live="polite">${S.searched?results():""}</section></div>`},
 maker(id){ if(PLACES[id])return makerOne(id);
   return `<div class="wrap"><h1 class="page-h">장인과 체험</h1><p class="lead">실제로 활동하는 장인과 체험장을 공개된 자료에서 찾아 소개합니다. 이음지기와 제휴한 곳은 아직 없습니다.</p>
-  <div class="makers">${IDS.map(i=>`<a class="maker" href="#/maker/${i}"><div class="im">${still(i)}</div><div><h2>${REAL[i]?REAL[i].who:town(i)+' '+MAKERS[i].craft}</h2><p>${i==="taean"?"":town(i)+" "}${MAKERS[i].craft}. ${MAKERS[i].line}</p>${badge(i)}</div></a>`).join("")}</div>
+  <div class="makers">${IDS.map(i=>`<a class="maker" href="#/maker/${i}"><div class="im">${still(i)}</div><div><h2>${REAL[i]?REAL[i].who:town(i)+' '+MAKERS[i].craft}</h2><p>${i==="taean"?"":town(i)+" "}${MAKERS[i].craft}. ${MAKERS[i].line}</p>${badge(i)}<p class="got">${MAKERS[i].shop} 조각을 ${DB.badge[i]?"나를 포함해 ":""}${crowd(i)}명이 모았어요</p></div></a>`).join("")}</div>
   <section class="sec"><h2>무형유산 자격, 이렇게 읽으세요</h2><dl class="facts"><div><dt>보유자</dt><dd>기술이나 예능을 가장 높은 수준으로 익혀, 국가나 시·도가 전승의 중심으로 인정한 사람입니다.</dd></div><div><dt>전승교육사</dt><dd>보유자의 전수교육을 돕도록 인정받은 사람입니다.</dd></div><div><dt>이수자</dt><dd>전수교육을 마치고 심사를 거쳐 이수증을 받은 사람입니다.</dd></div></dl><p class="lead">초록 표시는 종목, 단계, 확인한 곳, 확인한 날이 모두 있을 때만 붙입니다. 지금은 보도와 백과사전으로 확인한 단계이며, 정식 공개 전에는 국가유산청이나 시·도 기록과 다시 맞춰야 합니다.</p></section></div>`},
 goods(){return `<div class="wrap"><h1 class="page-h">공예품</h1><p class="lead">공예품마다 쓰임과 만드는 방식을 적었습니다. 상품, 가격, 재고는 주문 화면을 보여 주기 위한 예시입니다.</p><div style="max-width:260px;margin-top:18px"><label for="gf">공예 고르기</label><select id="gf" data-in="gf"><option value="">모두 보기</option>${IDS.map(i=>`<option value="${i}" ${S.gf===i?"selected":""}>${town(i)} ${MAKERS[i].craft}</option>`).join("")}</select></div><div class="goods">${GOODS.filter(g=>!S.gf||g.p===S.gf).map(good).join("")}</div></div>`},
 hanbok(){return `<div class="wrap"><h1 class="page-h">한복 대여</h1><p class="lead">입을 날짜를 고르면 사이즈별 남은 수량이 나옵니다.</p><div style="max-width:260px;margin-top:18px"><label for="hdate">입을 날짜</label>${dateIn("hdate")}</div><div style="max-width:260px;margin-top:14px"><label for="hf">지역</label><select id="hf" data-in="hf">${IDS.map(i=>`<option value="${i}" ${S.hf===i?"selected":""}>${town(i)}</option>`).join("")}</select></div>${rent(S.hf)}</div>`},
@@ -703,8 +819,9 @@ view(id){ if(PLACES[id])S.spot=id; const p=PLACES[S.spot],o=sceneStatus(S.spot,S
   <div class="links">${p.tel?`<a href="tel:${p.tel}">${p.telName} ${p.tel}</a>`:""}${p.site?`<a href="${p.site}" target="_blank" rel="noopener">${p.siteName||"철원군 관광 안내"}</a>`:""}<a href="https://map.kakao.com/?q=${encodeURIComponent(p.addr)}" target="_blank" rel="noopener">카카오맵에서 길 찾기</a><a href="https://search.naver.com/search.naver?where=image&query=${encodeURIComponent(p.region+" "+p.name)}" target="_blank" rel="noopener">실제 사진 검색하기</a></div>
   <div class="btns" style="margin-top:10px"><button type="button" class="btn" id="usespot" data-act="usespot">이곳을 넣어 코스 짜기</button>${Object.values(PHOTO).some(Boolean)?`<button type="button" class="btn ghost" id="exportf" data-act="exportFile">사진 넣은 파일로 저장</button>`:""}</div></section></div></div>`},
 my(){ const on=DB.bk.filter(b=>!b.off).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),off=DB.bk.filter(b=>b.off).slice(-8).reverse();
-  return `<div class="wrap"><h1 class="page-h">내 예약</h1><p class="lead">${saveOK?"예약 내용은 지금 쓰는 브라우저에만 저장됩니다. 다른 기기에서는 보이지 않습니다.":"이 브라우저는 저장을 막아 두었습니다. 창을 닫으면 예약 내용이 사라집니다."}</p>
+  return `<div class="wrap"><h1 class="page-h">내 예약</h1><p class="lead">${saveOK?"예약과 조각은 지금 쓰는 브라우저에만 저장됩니다. 다른 기기에서는 보이지 않습니다.":"이 브라우저는 저장을 막아 두었습니다. 창을 닫으면 예약과 조각이 사라집니다."}</p>
   ${on.length?`<div style="max-width:760px">${on.map(bk).join("")}</div>`:`<div class="empty"><h3>아직 예약이 없습니다</h3><p>코스를 찾으면 체험과 한복을 한 번에 예약할 수 있습니다.</p><div class="btns"><a class="btn" href="#/course">하루 코스 찾기</a></div></div>`}
+  <section class="sec" id="pieces"><h2>내 조각보</h2><p class="lead">${pieceLead()}</p><div class="pieces">${IDS.map(i=>{const on=DB.badge[i],t=town(i)+" "+MAKERS[i].craft;return `<a class="piece${on?" on":""}${S.newB===i?" new":""}" href="#/maker/${i}" aria-label="${t}, ${on?"받은 조각":"아직 없는 조각, 체험 보러 가기"}">${goodArt(GOODS.find(g=>g.p===i))}<span>${t}</span></a>`}).join("")}</div></section>
   ${off.length?`<section class="sec" style="max-width:760px"><h2>취소한 내역</h2>${off.map(bk).join("")}</section>`:""}</div>`}
 };
 
@@ -723,12 +840,37 @@ function name(c){const p=PLACES[c.id],m=MAKERS[c.id],h=c.kinds;const o=[];if(h.i
 function course(c,i){
   const p=PLACES[c.id],main=c.st.filter(x=>x.k!=="lunch"&&x.k!=="move"&&!x.title.includes("반납")),op=S.open===c.key,bookable=c.book.craft||c.book.hanbok||c.book.goods;
   const art=x=>x.k==="view"?photo(c.id):x.k==="craft"?still(c.id):x.k==="goods"?goodArt(GOODS.find(g=>g.id===c.book.goods)):robe(HANBOK[c.id].c,GB[c.id]);
-  return `<article class="course"><div class="strip" aria-hidden="true">${main.map(x=>`<div style="flex:${Math.max(50,x.b-x.a)}">${art(x)}</div>`).join("")}</div><div class="c-body"><div class="c-head"><h3>${name(c)}</h3><div class="price">1인 ${won(c.cost)} <small>${c.n>1?`${c.n}명 ${won(c.cost*c.n)}`:""}</small></div><p class="sub">${hm(c.st[0].a)}부터 ${hm(c.st[c.st.length-1].b)}까지. ${!c.kinds.includes("view")?"":c.good?"이 계절에 추천하는 절경입니다.":`절경 추천 계절은 ${p.season}입니다.`}</p></div>
-  <ol class="thread">${c.st.map(x=>`<li style="--k:${KC[x.k]}"><time>${hm(x.a)}</time><div><b>${x.title}</b><p>${x.sub}${x.c?`, ${won(x.c)}`:""}</p></div></li>`).join("")}</ol>
+  return `<article class="course"><div class="strip" aria-hidden="true">${main.map(x=>`<div style="flex:${Math.max(50,x.b-x.a)}">${art(x)}</div>`).join("")}</div><div class="c-body"><div class="c-head"><h3>${name(c)}</h3><div class="price">1인 ${won(c.cost)} <small>${c.n>1?`${c.n}명 ${won(c.cost*c.n)}`:""}</small></div><p class="sub">${hm(c.st[0].a)}부터 ${hm(c.st[c.st.length-1].b)}까지. ${driveSum(c)?driveSum(c)+". ":""}${!c.kinds.includes("view")?"":c.good?"이 계절에 추천하는 절경입니다.":`절경 추천 계절은 ${p.season}입니다.`}</p></div>
+  <ol class="thread">${c.st.map(x=>`<li style="--k:${KC[x.k]}"><time>${hm(x.a)}<small>~${hm(x.b)}</small></time><div><b>${x.title}</b><p>${x.sub}${x.c?`. ${won(x.c)}`:""}</p>${x.sub2?`<p${x.jam?` class="jam"`:""}>${x.sub2}</p>`:""}${x.tight?`<p class="tight">${x.tight}</p>`:""}</div></li>`).join("")}</ol>
   ${c.miss.length?`<div class="note"><b>이 코스에 빠진 관심사</b><ul>${c.miss.map(m=>`<li>${m}</li>`).join("")}</ul></div>`:""}
   ${c.kinds.includes("view")?`<div class="note"><b>출발 전 확인</b> ${p.warn||"날씨에 따라 당일 통제될 수 있습니다."} ${p.tel?`<a href="tel:${p.tel}">${p.tel}</a>`:`<a href="${p.site}" target="_blank" rel="noopener">${p.siteName||"철원군 관광 안내"}</a>`}</div>`:""}${(c.kinds.includes("craft")||c.kinds.includes("goods"))&&REAL[c.id]?`<div class="note ok"><b>실제로 찾아갈 곳</b> ${REAL[c.id].who}. ${REAL[c.id].where}${REAL[c.id].tel?`. <a href="tel:${REAL[c.id].tel}">${REAL[c.id].telName} ${REAL[c.id].tel}</a>`:""}</div>`:""}
-  <p style="font-size:15px;color:var(--soft);margin-top:14px">어른 요금 기준이며 교통비와 주차비는 들어 있지 않습니다. 이동 시간은 어림값입니다.</p>
-  ${op?prep(c):`<div class="btns" style="margin-top:16px">${bookable?`<button type="button" class="btn" id="o-${c.key}" data-act="open" data-k="${c.key}">이 코스 예약하기</button>`:""}${c.kinds.includes("view")?`<a class="btn ghost" href="#/view/${c.id}">절경 자세히 보기</a>`:""}${c.kinds.includes("craft")?`<a class="btn ghost" href="#/maker/${c.id}">장인 이야기 보기</a>`:""}</div>`}</div></article>`}
+  <p style="font-size:15px;color:var(--soft);margin-top:14px">어른 요금 기준이며 교통비와 주차비는 들어 있지 않습니다.</p>
+  ${op?prep(c):`<div class="btns" style="margin-top:16px">${bookable?`<button type="button" class="btn" id="o-${c.key}" data-act="open" data-k="${c.key}">이 코스 예약하기</button>`:""}${c.kinds.includes("view")?`<a class="btn ghost" href="#/view/${c.id}">절경 자세히 보기</a>`:""}${c.kinds.includes("craft")?`<a class="btn ghost" href="#/maker/${c.id}">장인 이야기 보기</a>`:""}<button type="button" class="btn ghost" id="p-${c.key}" data-act="print" data-k="${c.key}">일정표 인쇄</button></div>`}</div></article>`}
+/* 한 장(270mm)을 넘으면 그림을 줄이고, 그래도 넘으면 메모 칸과 그림을 차례로 뺀다 */
+function fitSheet(el){el.className="measure";
+  const L0=el.querySelector(".s-left"),R0=el.querySelector(".s-info"),end=x=>x.lastElementChild.getBoundingClientRect().bottom;
+  for(let b;R0.children.length>1&&(b=R0.lastElementChild)&&end(R0)-end(L0)>b.offsetHeight+19;)L0.append(b); // 오른쪽이 길면 왼쪽 빈자리로 옮긴다
+  for(const k of["","fit1","fit1 fit2","fit1 fit2 fit3"]){el.className="measure "+k;const h=el.offsetHeight/96*25.4;el.className=k;if(h<=270)return h}return 999}
+const driveSum=c=>{const m=c.st.filter(x=>x.km);return m.length?`차로 모두 ${m.reduce((a,x)=>a+x.km,0)}km, ${span(m.reduce((a,x)=>a+x.min,0))} 이동`:""};
+/* 인쇄용 일정표 한 장 만들기 */
+function sheet(c){
+  const p=PLACES[c.id],h=HANBOK[c.id],has=k=>c.kinds.includes(k),work=has("craft")||has("goods"),x=work&&REAL[c.id],d=D(c.date),boat=p.ferry&&has("view");
+  const row=(t,v)=>v?`<div><dt>${t}</dt><dd>${v}</dd></div>`:"",tel=o=>o.tel?`${o.telName}<br><span class="s-tel">${o.tel}</span>`:"";
+  const art=[has("view")&&photo(c.id),has("craft")&&still(c.id),has("goods")&&goodArt(GOODS.find(g=>g.id===c.book.goods)),has("hanbok")&&robe(h.c,GB[c.id])].filter(Boolean);
+  const rows=c.st.map(s=>`<tr class="${s.k==="move"?"move":""}"><td>${hm(s.a)}<small>~${hm(s.b)}</small></td><td style="--k:${KC[s.k]}"><i></i></td><td><b>${s.title}<em>${s.c?won(s.c):""}</em></b><span>${s.sub}${s.sub2?`<br>${s.jam?`<u>${s.sub2}</u>`:s.sub2}`:""}</span>${s.tight?`<strong>${s.tight}</strong>`:""}</td></tr>`).join("");
+  const todo=[has("view")&&(p.warn||(p.tel?"당일 운영과 날씨를 전화로 확인하기":"당일 운영과 날씨를 누리집에서 확인하기")),boat&&"신분증 챙기기",has("craft")&&`${c.book.craft.time} 체험 예약 확인하기`,has("goods")&&"공예품 재고 확인하기",has("hanbok")&&`한복 사이즈 정하기. ${h.back.replace("(예시)","")}`].filter(Boolean);
+  const rule=has("view")?p.block.filter(t=>t!=="정기 휴무 없음"):[],li=a=>a.map(t=>`<li><span>${t}</span></li>`).join("");
+  return `<header class="s-top"><div><small>이음지기 하루 일정표</small><h1>${name(c)}</h1></div><p class="s-day"><b>${d.getFullYear()}년 ${say(c.date)}</b>${c.n}명, ${hm(c.st[0].a)}~${hm(c.st[c.st.length-1].b)}</p></header>
+  <div class="s-art">${art.map(a=>`<div>${a}</div>`).join("")}</div>
+  <div class="s-cols"><section class="s-left"><h2>시간표</h2><table class="s-time"><tbody>${rows}</tbody></table>
+    <p class="s-sum"><span>1인 비용</span><b>${won(c.cost)}</b></p>${c.n>1?`<p class="s-sum" style="border:0;padding:0"><span>${c.n}명 합계</span><span>${won(c.cost*c.n)}</span></p>`:""}<p class="s-fine">어른 요금 기준, 교통비와 주차비 별도${driveSum(c)?"<br>"+driveSum(c):""}</p></section>
+  <section class="s-info">${has("view")?`<div class="s-block"><h2>절경</h2><h3>${p.name}</h3><dl>${row("주소",p.addr)}${row("가는 길",p.go)}${row("걷기",`${p.level}. ${p.walk}`)}${row("시간",p.hours)}${row("요금",p.feeText)}${row("문의",tel(p)||`${p.siteName||"철원군 관광 안내"}<br>${p.site.replace("https://","")}`)}</dl></div>`:""}
+  ${x?`<div class="s-block"><h2>실제로 찾아갈 곳</h2><h3>${x.who}</h3><dl>${row("위치",x.where)}${row("방문",x.visit)}${row("문의",tel(x))}</dl></div>`:""}
+  ${has("hanbok")?`<div class="s-block"><h2>한복</h2><h3>${h.shop}</h3><dl>${row("촬영",h.out)}</dl></div>`:""}</section></div>
+  <section class="s-check"><div><h2>출발 전 확인</h2><ul>${li(todo)}</ul></div>${rule.length?`<div><h2>휴무와 현장 규칙</h2><ul class="rule">${li(rule)}</ul></div>`:""}</section>
+  <section class="s-memo"><h2>메모</h2><div></div></section>
+  <p class="s-foot">예약 확인서가 아닙니다. 이음지기 시연판에서 만든 일정표로, ‘시연’ 공방·한복점과 상품, 가격, 남은 자리, 이동 거리와 시간은 예시입니다. 절경 정보는 ${CHECKED}에 확인했습니다.</p>`
+  .replace(/id="jc"/g,'id="jcp"').replace(/url\(#jc\)/g,"url(#jcp)")}
 const need=(sz)=>Object.values(sz).reduce((a,b)=>a+b,0);
 function prep(c){ const g=c.book.goods&&GOODS.find(x=>x.id===c.book.goods),bad=c.book.hanbok&&need(S.csz)!==c.n||g&&g.stock===null&&!S.cok;
   return `<div class="prep"><h4 class="h2">예약할 내용</h4><ul>${c.book.craft?`<li>${MAKERS[c.id].cls} ${c.book.craft.time}, ${c.n}명</li>`:""}${c.book.hanbok?`<li>한복 ${RENT[c.book.hanbok.opt][0]}, ${hm(c.book.hanbok.start)}부터, ${c.n}벌</li>`:""}${g?`<li>${g.n} ${c.n}점, 공방에서 받기</li>`:""}</ul>
@@ -749,7 +891,7 @@ function makerOne(id){
   <section><h2 class="h2">${m.craft} 이야기</h2>${m.story.map(t=>`<p style="margin-top:10px;max-width:60ch">${t}</p>`).join("")}</section>
   <div class="film"><div class="scr" id="scr">${m.video?`<video src="${m.video}" controls playsinline></video>`:still(id)}</div>${m.video?"":`<div class="cap" id="cap">${m.steps[0]}</div><div class="ctl"><button type="button" class="btn" id="play" data-act="play">재생</button><input type="range" id="seek" data-in="seek" min="0" max="3.999" step="0.01" value="0" aria-label="영상 위치"></div>`}<div style="padding:0 14px 6px" class="capt"><span>작업 과정을 그림으로 만든 영상</span><label class="up">실제 영상 넣어 보기<input type="file" id="vin" data-in="video" accept="video/*"></label></div></div>
   </div>
-  <section class="panel stack" aria-label="체험 예약 시연"><div><p style="margin-bottom:8px"><span class="tag wait">예약 화면 시연</span></p><h2 class="h2">${m.cls}</h2><p style="color:var(--soft)">${x?x.who+"와 관계없는 가상의 공방입니다.":"가상의 공방입니다."}</p><p>1인 ${won(m.price)}, ${m.mins/60}시간. ${m.bring}.</p></div>
+  <section class="panel stack" aria-label="체험 예약 시연"><div><p style="margin-bottom:8px"><span class="tag wait">예약 화면 시연</span></p><h2 class="h2">${m.cls}</h2><p style="color:var(--soft)">${x?x.who+"와 관계없는 가상의 공방입니다.":"가상의 공방입니다."}</p><p>1인 ${won(m.price)}, ${m.mins/60}시간. ${m.bring}.</p><p class="got" style="margin-top:8px">${gotText(id)}</p></div>
   <div><div class="cal-h"><button type="button" id="cp" data-act="mon" data-d="-1" aria-label="이전 달" ${S.cal<=today().slice(0,7)?"disabled":""}>‹</button><b>${y}년 ${mo}월</b><button type="button" id="cn" data-act="mon" data-d="1" aria-label="다음 달" ${S.cal>=maxDay().slice(0,7)?"disabled":""}>›</button></div><div class="cal">${g}</div></div>
   <div><span class="lab">${say(S.date)} 시작 시간</span><div class="chips">${SESSIONS.map(x=>{const l=seats(id,S.date,x[0]);return `<label class="chip"><input type="radio" name="tm" id="t-${x[1]}" data-in="time" value="${x[0]}" ${S.time===x[0]&&l>0?"checked":""} ${l<1?"disabled":""}><span>${x[0]} ${l<0?"운영 안 함":l?l+"자리 남음":"마감"}</span></label>`}).join("")}</div></div>
   <div><span class="lab">인원</span>${stepper("mn",S.n,1,8,"명","n")}</div>
@@ -775,10 +917,13 @@ function map(){const X=a=>(a-125.75)*98,Y=b=>(38.75-b)*121,pl=s=>s.split(",").ma
   return `<svg viewBox="-85 0 495 690" role="group" aria-label="절경 위치를 나타낸 우리나라 약도"><g stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5" fill="#F7FAF8"><polygon points="${pl(COAST)}"/><polygon points="${pl(JEJU)}"/></g>${IDS.map(i=>{const p=PLACES[i],x=X(p.lon),y=Y(p.lat),on=i===S.spot,[a,b,an]=side[i],shut=!sceneStatus(i,S.date).open;
    return `<g class="pin" id="pin-${i}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${p.region} ${p.name}${shut?", 고른 날짜 출입 불가":""}" data-act="spot" data-id="${i}"><circle class="halo" cx="${x}" cy="${y}" r="24" fill="transparent"/><rect x="${x-10}" y="${y-10}" width="20" height="20" transform="rotate(45 ${x} ${y})" fill="${shut?"#7A878E":on?"#B8274C":"#1D3F6E"}" stroke="${on?"#F0C24B":"#fff"}" stroke-width="${on?4:2}"/><text x="${x+a}" y="${y+b+5}" text-anchor="${an}" font-size="17" fill="#1E2A33" stroke="#fff" stroke-width="4" paint-order="stroke">${p.region}${shut?" (휴무)":""}</text></g>`}).join("")}<text x="396" y="674" text-anchor="end" font-size="14" fill="#33505C" style="font-weight:500">위치만 나타낸 약도입니다</text></svg>`}
 
+function pieceLead(){const n=IDS.filter(i=>DB.badge[i]).length;return n===IDS.length?`${n}개를 모두 모아 조각보를 완성했습니다.`:n?`${IDS.length}개 중 ${n}개를 모았습니다. 회색 칸을 누르면 그 체험을 볼 수 있습니다.`:"공예 체험을 마칠 때마다 한 조각씩 채워집니다. 칸을 누르면 그 체험을 볼 수 있습니다."}
+function pieceBtn(b){ if(b.type!=="craft"||b.off)return ""; if(DB.badge[b.ref])return `<span class="tag okt">조각 받음</span>`;
+  return finished(b)?`<button type="button" class="btn" id="g${b.id}" data-act="piece" data-id="${b.id}">조각 받기</button>`:`<button type="button" class="btn ghost" id="g${b.id}" data-act="piece" data-id="${b.id}">시연용: 체험 마치고 조각 받기</button>`}
 function bk(b){const g=b.type==="goods"&&GOODS.find(x=>x.id===b.ref),t=b.type==="craft"?MAKERS[b.ref].cls:b.type==="hanbok"?"한복, "+HANBOK[b.ref].shop:g.n;
   const when=b.type==="goods"?`${b.n}점, ${b.ship==="pick"?(b.date>b.made?`${say(b.date)} 공방에서 받기`:"공방에서 받기"):"택배로 받기"}`:b.type==="craft"?`${say(b.date)} ${b.time}, ${b.n}명, ${MAKERS[b.ref].shop}`:`${say(b.date)} ${b.time}부터 ${RENT[b.opt][0]}, ${SIZES.filter(z=>b.sizes[z[0]]).map(z=>z[1]+" "+b.sizes[z[0]]+"벌").join(", ")}. ${HANBOK[b.ref].back}`;
-  const past=b.type!=="goods"&&b.date<today(),rf=b.type==="goods"?1:refund(b),lock=g&&g.stock===null&&b.made<today();
-  return `<article class="bk ${b.off?"off":""}"><div><h3>${t}</h3><p>${when}</p><p>${b.off?`취소함, 환불 ${won(b.back)}`:won(b.price)}</p>${S.ask===b.id?`<p><b style="color:var(--honghwa)">취소하면 ${rf?`${won(b.price*rf)}을 돌려받습니다${rf<1?"(50%)":""}.`:"당일이라 환불되지 않습니다."}</b></p>`:""}</div>${b.off||past?"":lock?"<p>제작을 시작해 취소할 수 없습니다.</p>":`<div class="btns">${S.ask===b.id?`<button type="button" class="btn danger" id="y${b.id}" data-act="cancel" data-id="${b.id}">취소하기</button><button type="button" class="btn ghost" id="n${b.id}" data-act="ask" data-id="">그대로 두기</button>`:`<button type="button" class="btn ghost" id="a${b.id}" data-act="ask" data-id="${b.id}">${g?"주문":"예약"} 취소</button>`}</div>`}</article>`}
+  const past=b.type==="craft"?finished(b):b.type!=="goods"&&b.date<today(),rf=b.type==="goods"?1:refund(b),lock=g&&g.stock===null&&b.made<today();
+  return `<article class="bk ${b.off?"off":""}"><div><h3>${t}</h3><p>${when}</p><p>${b.off?`취소함, 환불 ${won(b.back)}`:won(b.price)}</p>${S.ask===b.id?`<p><b style="color:var(--honghwa)">취소하면 ${rf?`${won(b.price*rf)}을 돌려받습니다${rf<1?"(50%)":""}.`:"당일이라 환불되지 않습니다."}</b></p>`:""}</div>${b.off?"":past?`<div class="btns">${pieceBtn(b)}</div>`:lock?"<p>제작을 시작해 취소할 수 없습니다.</p>":`<div class="btns">${S.ask===b.id?`<button type="button" class="btn danger" id="y${b.id}" data-act="cancel" data-id="${b.id}">취소하기</button><button type="button" class="btn ghost" id="n${b.id}" data-act="ask" data-id="">그대로 두기</button>`:`${pieceBtn(b)}<button type="button" class="btn ghost" id="a${b.id}" data-act="ask" data-id="${b.id}">${g?"주문":"예약"} 취소</button>`}</div>`}</article>`}
 
 /* ═══════════ 7. 동작 ═══════════ */
 let route=[],raf=0,T=0,playing=false,tt;
@@ -798,6 +943,9 @@ const ACT={
  patch(e){S.region=S.region===e.id?"all":e.id;S.open=null;draw()},
  fixb(e){S.budget=Math.min(300000,+e.v);draw()}, fixd(e){S.date=e.v;draw()}, fixr(){S.region="all";draw()},
  open(e){S.open=e.k||null;S.csz={};S.cok=false;draw()},
+ async print(e){const c=S.res.out.find(x=>x.key===e.k),el=$("#sheet");if(!c)return;el.innerHTML=sheet(c);fitSheet(el);
+  await Promise.all([...el.querySelectorAll("img")].map(i=>i.decode().catch(()=>{})));
+  document.body.classList.add("pr");document.title=`이음지기 ${name(c)} ${c.date}`;window.print()},
  csz(e){S.csz[e.z]=Math.max(0,(S.csz[e.z]||0)+ +e.d);draw()},
  cbook(e){const c=S.res.out.find(x=>x.key===e.k);if(!c)return;
   const g=c.book.goods&&GOODS.find(x=>x.id===c.book.goods),b=c.book; // 하나라도 안 되면 아무것도 예약하지 않는다
@@ -819,9 +967,12 @@ const ACT={
  unphoto(){PHOTO[S.spot]="";savePhoto();draw()},
  exportFile(){const keep={};for(const k of IDS)if(PHOTO[k])keep[k]=PHOTO[k];const html=SRC.replace(/const PHOTO_IN_FILE=\{[^}]*\};/,()=>"const PHOTO_IN_FILE="+JSON.stringify(keep)+";");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="ieumjigi-photo.html";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(`사진 ${Object.keys(keep).length}장을 넣은 파일을 저장했습니다.`)},
+ piece(e){const b=DB.bk.find(x=>x.id===e.id);if(!b||b.off||DB.badge[b.ref])return;DB.badge[b.ref]={date:today(),bk:b.id};save();S.newB=b.ref;draw();S.newB=null;
+  toast(`${town(b.ref)} ${MAKERS[b.ref].craft} 조각을 받았습니다. ${gotText(b.ref)}.`);$("#pieces").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})},
  ask(e){S.ask=e.id||null;draw()},
- cancel(e){const b=DB.bk.find(x=>x.id===e.id);if(!b)return;b.back=b.price*(b.type==="goods"?1:refund(b));b.off=true;S.ask=null;save();toast(b.type==="goods"?"주문을 취소했습니다.":"예약을 취소했습니다. 자리가 다시 열렸습니다.");draw()}
+ cancel(e){const b=DB.bk.find(x=>x.id===e.id);if(!b)return;b.back=b.price*(b.type==="goods"?1:refund(b));b.off=true;if(DB.badge[b.ref]&&DB.badge[b.ref].bk===b.id)delete DB.badge[b.ref];S.ask=null;save();toast(b.type==="goods"?"주문을 취소했습니다.":"예약을 취소했습니다. 자리가 다시 열렸습니다.");draw()}
 };
+addEventListener("afterprint",()=>{document.body.classList.remove("pr");document.title="이음지기"});
 function savePhoto(){try{localStorage.setItem(PKEY,JSON.stringify(PHOTO));return true}catch(e){return false}}
 const IN={
  gf(e){S.gf=e.value;draw()},
@@ -843,7 +994,7 @@ document.addEventListener("input",e=>{if(e.target.id==="budget")$("#bo").textCon
 document.addEventListener("toggle",e=>{if(e.target.dataset&&e.target.dataset.dt)S["dt"+e.target.dataset.dt]=e.target.open},true);
 document.addEventListener("submit",e=>{e.preventDefault();S.searched=true;S.open=null;draw();const r=$("#result");r.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
 addEventListener("hashchange",go);
-addEventListener("storage",e=>{if(e.key===KEY){try{DB=JSON.parse(e.newValue)||{bk:[]}}catch(x){}draw()}});
+addEventListener("storage",e=>{if(e.key===KEY){try{DB=JSON.parse(e.newValue)||{bk:[]};DB.badge=DB.badge||{}}catch(x){}draw()}});
 go();
 </script>
 </body>
