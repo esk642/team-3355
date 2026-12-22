@@ -4,4 +4,4 @@
 2.
 3. -->
 ## 산출물
--2일차: https://esk642.github.io/team--AI3/day2-app/
+-2일차: https://esk642.github.io/team-3355/day2-app/
